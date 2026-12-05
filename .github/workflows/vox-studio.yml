@@ -14,6 +14,11 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+      - name: Install system quality-control dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-core
+          ffprobe -version | head -1
       - name: Audit skill repositories
         run: python vox-studio/collect_skills.py
       - name: Retrieve original archival image and metadata
@@ -45,8 +50,8 @@ jobs:
         working-directory: vox-studio
         run: |
           npm init -y
-          V=$(npm view remotion version)
-          npm install --save-exact "remotion@$V" "@remotion/cli@$V" "@remotion/renderer@$V" react react-dom --no-audit --no-fund
+          V=4.0.548
+          npm install --save-exact "remotion@$V" "@remotion/cli@$V" "@remotion/renderer@$V" react@19.3.1 react-dom@19.3.1 --no-audit --no-fund
           npm list --depth=0 > ../studio-output/engine-versions.txt
           npm view hyperframes version >> ../studio-output/engine-versions.txt 2>/dev/null || true
           cp package-lock.json ../studio-output/package-lock.json
