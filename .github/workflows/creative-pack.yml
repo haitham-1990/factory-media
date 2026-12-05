@@ -1,0 +1,56 @@
+name: Creative Pack acquisition and dependency audit
+on:
+  push:
+    branches: [vox-studio]
+    paths: ['.github/workflows/creative-pack.yml','studio-tools/install_creative_pack.py']
+permissions:
+  contents: read
+jobs:
+  references:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python studio-tools/install_creative_pack.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: creative-pack-references
+          path: creative-pack/
+          retention-days: 7
+  dependencies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS: 'true'
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Resolve stable versions and install without lifecycle scripts
+        run: |
+          mkdir -p creative-runtime
+          cd creative-runtime
+          npm init -y
+          npm install --save-exact --ignore-scripts --no-audit --no-fund tone @google/design.md chrome-devtools-mcp
+          npm ls --depth=0 --json > installed.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const names=['tone','@google/design.md','chrome-devtools-mcp'];
+          const installed=names.map(name=>{const p=JSON.parse(fs.readFileSync('node_modules/'+name+'/package.json','utf8'));return {name:p.name,version:p.version,license:p.license,bin:p.bin||null};});
+          fs.writeFileSync('package-audit.json',JSON.stringify(installed,null,2));
+          console.log('RUNTIME_PACKAGES',JSON.stringify(installed));
+          JS
+          npm audit --json > npm-audit.json || true
+          # Do not launch an external MCP server or attach to user browser in this test.
+          # Package installation alone is not runtime validation.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: creative-pack-runtime-lock
+          path: |
+            creative-runtime/*.json
+          retention-days: 7
