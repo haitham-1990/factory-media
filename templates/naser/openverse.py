@@ -56,8 +56,8 @@ def get(iid, out):
                       'credit': f"صورة: {r['creator'] or 'غير معروف'} / {r['source']} ({lic})"}, ensure_ascii=False))
 
 def asearch(q, n=8):
-    # مؤثرات صوتية فقط (Freesound وويكيميديا)؛ لا موسيقى أبدًا (لا Jamendo ولا ccMixter ولا أي تصنيف music)
-    url = 'https://api.openverse.org/v1/audio/?' + urllib.parse.urlencode({'q': q, 'license': 'cc0,pdm,by', 'page_size': n, 'source': 'freesound,wikimedia_audio'})
+    # مؤثرات صوتية فقط (Freesound؛ صوتيات ويكيميديا أغلبها نطق وموسيقى فاستُبعدت)؛ لا موسيقى أبدًا (لا Jamendo ولا ccMixter ولا أي تصنيف music)
+    url = 'https://api.openverse.org/v1/audio/?' + urllib.parse.urlencode({'q': q, 'license': 'cc0,pdm,by', 'page_size': n, 'source': 'freesound'})
     d = json.loads(fetch(url))
     print(f"# {d['result_count']} نتيجة")
     for r in d['results']:
