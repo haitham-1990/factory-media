@@ -1,0 +1,63 @@
+<!doctype html><html lang="ar"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<script src="assets/gsap.min.js"></script><style>
+@font-face{font-family:"Cairo";font-weight:800;src:url("assets/fonts/cairo-arabic-800.woff2") format("woff2")}
+@font-face{font-family:"Tajawal";font-weight:700;src:url("assets/fonts/tajawal-arabic-700.woff2") format("woff2")}
+@font-face{font-family:"Tajawal";font-weight:500;src:url("assets/fonts/tajawal-arabic-500.woff2") format("woff2")}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Tajawal;color:#1b1b1b;direction:rtl}
+.abs{position:absolute;left:0;top:0}
+.pill{position:absolute;top:64px;height:58px;display:flex;align-items:center;gap:12px;background:#102A43;color:#F8F5F0;border-radius:40px;padding:10px 28px;font-weight:700;z-index:20}
+.dot{width:40px;height:40px;border-radius:50%;background:#C9805F;color:#102A43;display:flex;align-items:center;justify-content:center;font-family:Cairo;font-weight:800;font-size:28px;line-height:1}
+.halftone{position:absolute;border-radius:50%;background-image:radial-gradient(#C9805F 32%,transparent 34%);background-size:22px 22px;opacity:.55}
+.tape{position:absolute;width:180px;height:54px;background:rgba(240,232,200,.8);box-shadow:0 2px 4px rgba(0,0,0,.15);z-index:6}
+.label{position:absolute;background:#111;color:#fff;font-family:Cairo;font-weight:800;padding:6px 30px 14px;z-index:7}
+.hlbar{position:absolute;background:#F2D04B;z-index:-1}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="7.5" data-width="1080" data-height="1920">
+ <div id="bg" class="abs" style="width:1080px;height:1920px;background:url(assets/media/paper.jpg) center/cover"></div>
+ <div id="ht1" class="halftone" style="width:420px;height:420px;left:-120px;top:1180px"></div>
+ <div id="ht2" class="halftone" style="width:300px;height:300px;left:870px;top:470px;opacity:.4"></div>
+ <div id="stripW" class="abs" style="left:-60px;top:250px;width:1200px;transform:rotate(-3deg)">
+  <img id="strip" src="assets/media/wall_strip.png" style="width:1200px;display:block;filter:drop-shadow(0 14px 14px rgba(60,35,10,.35))"/>
+ </div>
+ <div id="tp1" class="tape" style="left:70px;top:300px;transform:rotate(-38deg)"></div>
+ <div id="tp2" class="tape" style="left:860px;top:270px;transform:rotate(32deg)"></div>
+ <div id="fortW" class="abs" style="left:40px;top:600px;width:1000px">
+  <img id="fort" src="assets/media/fort_sticker.png" style="width:1000px;display:block;transform:rotate(2.2deg);filter:drop-shadow(0 22px 22px rgba(60,35,10,.45))"/>
+ </div>
+ <svg class="abs" width="1080" height="1920" viewBox="0 0 1080 1920" style="z-index:8">
+  <path id="circ" d="M120 690 C 60 820, 70 1050, 170 1120 C 300 1200, 420 1150, 440 1000 C 470 820, 400 650, 260 640 C 200 636, 150 660, 128 700" fill="none" stroke="#C2402A" stroke-width="9" stroke-linecap="round" stroke-dasharray="1600" stroke-dashoffset="1600"/>
+  <path id="arr" d="M520 560 C 470 590, 430 620, 395 668 l 6 -34 M395 668 l 32 -12" fill="none" stroke="#C2402A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="320" stroke-dashoffset="320"/>
+ </svg>
+ <div id="tag" style="position:absolute;left:520px;top:505px;background:#fbf6ea;padding:8px 22px;font-weight:700;font-size:38px;color:#C2402A;transform:rotate(-5deg);box-shadow:0 6px 10px rgba(0,0,0,.2);z-index:9;opacity:0">البرج الدائري</div>
+ <div id="title" class="label" style="left:450px;top:1120px;font-size:84px;transform:rotate(-2deg)">قلعة <span style="position:relative;display:inline-block;padding:0 6px"><span id="hl" class="hlbar" style="left:0;right:0;top:55%;bottom:8%;transform-origin:100% 50%"></span>جبرين</span></div>
+ <div id="sublab" class="label" style="left:150px;top:1258px;font-size:40px;background:#C9805F;color:#102A43;transform:rotate(1.5deg)">قصر… ولا حصن؟</div>
+ <div id="sub" style="position:absolute;left:140px;width:700px;top:1380px;background:rgba(16,42,67,.8);color:#fff;border-radius:22px;padding:18px 26px;font-weight:700;font-size:46px;text-align:center;z-index:9">هذي مو مجرد <span style="color:#E8A585">قلعة</span>…</div>
+ <div class="pill" style="left:48px;font-size:30px">أ. هيثم الجهوري</div>
+ <div class="pill" style="left:762px;font-size:28px;padding-right:10px"><span class="dot">ح</span>حكاية من عُمان</div>
+ <audio id="s1" class="clip" src="assets/sfx/slap.mp3" data-start="0.40" data-duration="1.25" data-track-index="6" data-volume="0.45"></audio>
+ <audio id="s2" class="clip" src="assets/sfx/tape.mp3" data-start="0.95" data-duration="0.94" data-track-index="7" data-volume="0.5"></audio>
+ <audio id="s3" class="clip" src="assets/sfx/slap.mp3" data-start="1.55" data-duration="1.25" data-track-index="8" data-volume="0.55"></audio>
+ <audio id="s4" class="clip" src="assets/sfx/marker.mp3" data-start="2.35" data-duration="0.84" data-track-index="6" data-volume="0.5"></audio>
+ <audio id="s5" class="clip" src="assets/sfx/marker.mp3" data-start="4.00" data-duration="0.84" data-track-index="7" data-volume="0.4"></audio>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+tl.fromTo("#bg",{scale:1},{scale:1.05,duration:7.5,ease:"none"},0);
+tl.fromTo(["#ht1","#ht2"],{scale:0},{scale:1,duration:.5,ease:"back.out(1.7)",stagger:.1},0.1);
+tl.fromTo("#strip",{clipPath:"inset(0 0 0 100%)"},{clipPath:"inset(0 0 0 0%)",duration:.55,ease:"power3.out"},0.4);
+tl.fromTo(["#tp1","#tp2"],{scale:0,opacity:0},{scale:1,opacity:1,duration:.25,ease:"back.out(2.5)",stagger:.12},0.95);
+tl.fromTo("#fort",{y:-180,rotation:-8,scale:1.15,opacity:0},{y:0,rotation:2.2,scale:1,opacity:1,duration:.55,ease:"back.out(1.6)"},1.5);
+tl.to("#circ",{strokeDashoffset:0,duration:.65,ease:"power2.inOut"},2.35);
+tl.to("#arr",{strokeDashoffset:0,duration:.35,ease:"power2.out"},2.95);
+tl.fromTo("#tag",{scale:.6,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2)"},3.15);
+tl.fromTo("#title",{x:620,rotation:-2,opacity:0},{x:0,rotation:-2,opacity:1,duration:.5,ease:"power3.out"},3.55);
+tl.fromTo("#hl",{scaleX:0},{scaleX:1,duration:.4,ease:"power2.out"},4.0);
+tl.fromTo("#sublab",{scale:.5,opacity:0,rotation:-6},{scale:1,opacity:1,rotation:1.5,duration:.35,ease:"back.out(2)"},4.45);
+tl.fromTo("#sub",{y:30,opacity:0},{y:0,opacity:1,duration:.35,ease:"power2.out"},4.9);
+tl.fromTo("#stripW",{y:0},{y:-30,duration:7.5,ease:"none"},0);
+tl.fromTo("#fortW",{y:0},{y:-60,duration:7.5,ease:"none"},0);
+tl.fromTo(["#title","#sublab"],{y:0},{y:-18,duration:7.5,ease:"none"},0);
+tl.set({},{},7.5);
+window.__timelines["main"]=tl;
+</script></body></html>
