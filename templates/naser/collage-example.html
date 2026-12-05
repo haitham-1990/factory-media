@@ -1,0 +1,40 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>
+@font-face{font-family:Cairo;font-weight:800;src:url(../w/node_modules/@fontsource/cairo/files/cairo-arabic-800-normal.woff2)}
+@font-face{font-family:Tajawal;font-weight:700;src:url(../w/node_modules/@fontsource/tajawal/files/tajawal-arabic-700-normal.woff2)}
+@font-face{font-family:Tajawal;font-weight:500;src:url(../w/node_modules/@fontsource/tajawal/files/tajawal-arabic-500-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}body{background:#000}
+#st{width:1080px;height:1920px;position:relative;overflow:hidden;background:url(img/paper.jpg);font-family:Tajawal;color:#1b1b1b}
+.pill{position:absolute;top:64px;height:58px;display:flex;align-items:center;gap:12px;background:#102A43;color:#F8F5F0;border-radius:40px;padding:10px 28px;font-weight:700;z-index:9}
+.name{left:48px;font-size:30px}.series{right:48px;font-size:28px;padding-right:10px}
+.dot{width:40px;height:40px;border-radius:50%;background:#C9805F;color:#102A43;display:flex;align-items:center;justify-content:center;font-family:Cairo;font-weight:800;font-size:26px;line-height:1}
+.halftone{position:absolute;border-radius:50%;background-image:radial-gradient(#C9805F 32%,transparent 34%);background-size:22px 22px;opacity:.55}
+.strip{position:absolute;left:-60px;top:250px;width:1200px;transform:rotate(-3deg);filter:drop-shadow(0 14px 14px rgba(60,35,10,.35))}
+.fort{position:absolute;left:40px;top:600px;width:1000px;transform:rotate(2.2deg);filter:drop-shadow(0 22px 22px rgba(60,35,10,.45))}
+.tape{position:absolute;width:180px;height:54px;background:rgba(240,232,200,.78);box-shadow:0 2px 4px rgba(0,0,0,.15);z-index:6}
+.label{position:absolute;background:#111;color:#fff;font-family:Cairo;font-weight:800;padding:6px 30px 14px;z-index:7;transform:rotate(-2deg)}
+.hl{position:relative;display:inline-block}
+.hl:before{content:"";position:absolute;inset:58% -10px 4% -10px;background:#F2D04B;transform:skew(-8deg) rotate(-1deg);z-index:-1;opacity:.95}
+svg{position:absolute;inset:0;z-index:8;pointer-events:none}
+.sub{position:absolute;left:140px;width:700px;top:1380px;background:rgba(16,42,67,.8);color:#fff;border-radius:22px;padding:18px 26px;font-weight:700;font-size:46px;text-align:center;z-index:9}
+.sub b{color:#C9805F}
+.ticket{position:absolute;right:130px;top:1580px;width:260px;padding:14px 18px;background:#fbf6ea;border:2px dashed #9b7a52;transform:rotate(4deg);font-weight:700;font-size:26px;color:#6b4a2b;z-index:7;text-align:center;box-shadow:0 8px 12px rgba(0,0,0,.18)}
+</style></head><body><div id="st">
+ <div class="halftone" style="width:420px;height:420px;left:-120px;top:1180px"></div>
+ <div class="halftone" style="width:300px;height:300px;right:-90px;top:470px;opacity:.4"></div>
+ <img class="strip" src="img/wall_strip.png">
+ <div class="tape" style="left:70px;top:300px;transform:rotate(-38deg)"></div>
+ <div class="tape" style="right:40px;top:270px;transform:rotate(32deg)"></div>
+ <img class="fort" src="img/fort_sticker.png">
+ <div class="label" style="right:130px;top:1120px;font-size:84px">قلعة <span style="background:linear-gradient(transparent 55%,#F2D04B 55%,#F2D04B 92%,transparent 92%);color:#fff;padding:0 6px">جبرين</span></div>
+ <div class="label" style="left:150px;top:1258px;font-size:40px;background:#C9805F;color:#102A43;transform:rotate(1.5deg)">قصر… ولا حصن؟</div>
+ <svg viewBox="0 0 1080 1920">
+  <path d="M120 690 C 60 820, 70 1050, 170 1120 C 300 1200, 420 1150, 440 1000 C 470 820, 400 650, 260 640 C 200 636, 150 660, 128 700" fill="none" stroke="#C2402A" stroke-width="9" stroke-linecap="round"/>
+  <path d="M520 560 C 470 590, 430 620, 395 668" fill="none" stroke="#C2402A" stroke-width="8" stroke-linecap="round"/>
+  <path d="M395 668 l 6 -34 M395 668 l 32 -12" fill="none" stroke="#C2402A" stroke-width="8" stroke-linecap="round"/>
+  
+ </svg>
+ <div style="position:absolute;left:520px;top:505px;background:#fbf6ea;padding:8px 22px;font-weight:700;font-size:38px;color:#C2402A;transform:rotate(-5deg);box-shadow:0 6px 10px rgba(0,0,0,.2);z-index:8">البرج الدائري</div>
+ <img src="img/wall_strip.png" style="position:absolute;left:300px;top:1640px;width:900px;transform:rotate(6deg);filter:drop-shadow(0 10px 12px rgba(60,35,10,.3));opacity:.95">
+ <div class="pill name">أ. هيثم الجهوري</div><div class="pill series"><span class="dot">ح</span>حكاية من عُمان</div>
+ <div class="sub">هذي مو مجرد <b>قلعة</b>…</div>
+</div></body></html>

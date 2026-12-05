@@ -1,0 +1,14 @@
+/* عناصر الكولاج لقوالب ناصر (HyperFrames وPlaywright) */
+.c-paper{position:absolute;inset:0;background:url(assets/media/paper.jpg) center/cover}
+.c-sticker{position:absolute;filter:drop-shadow(0 22px 22px rgba(60,35,10,.45))}
+.c-strip{position:absolute;filter:drop-shadow(0 14px 14px rgba(60,35,10,.35))}
+.c-tape{position:absolute;width:180px;height:54px;background:rgba(240,232,200,.78);box-shadow:0 2px 4px rgba(0,0,0,.15)}
+.c-label{position:absolute;background:#111;color:#fff;font-family:Cairo;font-weight:800;padding:6px 30px 14px}
+.c-hl{background:linear-gradient(transparent 55%,#F2D04B 55%,#F2D04B 92%,transparent 92%);padding:0 6px}
+.c-tag{position:absolute;background:#fbf6ea;padding:8px 22px;font-family:Tajawal;font-weight:700;font-size:38px;color:#C2402A;box-shadow:0 6px 10px rgba(0,0,0,.2)}
+.c-halftone{position:absolute;border-radius:50%;background-image:radial-gradient(var(--c,#C9805F) 32%,transparent 34%);background-size:22px 22px;opacity:.5}
+/* حركة مقترحة بـ GSAP:
+   ملصق: from {y:-120, rotation:-8, scale:1.15, opacity:0} ease "back.out(1.6)" 0.45s
+   شريط: from {clipPath:"inset(0 100% 0 0)"} 0.5s (ينكشف كأنه يُلصق) + الشريط اللاصق scale من 0
+   دائرة/سهم يدوي: stroke-dasharray/offset يُرسم مع الكلمة المنطوقة 0.6s
+   عمق: الخلفية y:-20، الشريط y:-50، الملصق y:-90 على طول المشهد (parallax) */
