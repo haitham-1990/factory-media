@@ -1,0 +1,21 @@
+name: Arabic typography library
+on:
+  push:
+    branches: [vox-studio]
+    paths: ['.github/workflows/typography-install.yml','studio-tools/install_typography.py']
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python studio-tools/install_typography.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: typography-library
+          path: typography-output/
+          retention-days: 7
