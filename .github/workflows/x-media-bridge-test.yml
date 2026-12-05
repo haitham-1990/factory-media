@@ -1,0 +1,33 @@
+name: X media bridge - safe transport test
+on:
+  push:
+    branches: [vox-studio]
+    paths: ['.github/workflows/x-media-bridge-test.yml']
+permissions:
+  contents: write
+jobs:
+  transport-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Create non-personal transport samples
+        run: |
+          mkdir -p media-test
+          ffmpeg -hide_banner -loglevel error -f lavfi -i "color=c=0xF7F0E3:s=640x360" -vf "drawbox=x=160:y=100:w=320:h=160:color=0x207D7F:t=fill" -frames:v 1 -threads 1 -y media-test/transport-image.png
+          ffmpeg -hide_banner -loglevel error -f lavfi -i "color=c=0xF7F0E3:s=640x360:r=30:d=3" -f lavfi -i "anullsrc=r=44100:cl=stereo" -vf "drawbox=x=160:y=100:w=320:h=160:color=0x207D7F:t=fill" -c:v libx264 -pix_fmt yuv420p -c:a aac -t 3 -movflags +faststart -y media-test/transport-video.mp4
+          sha256sum media-test/*.png media-test/*.mp4
+      - name: Host test files as public prerelease assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag="vox-media-qa-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          gh release create "$tag" media-test/transport-image.png media-test/transport-video.mp4 --target "$GITHUB_SHA" --prerelease --title "VOX media transport QA" --notes "Synthetic non-personal test files only. No social media publication."
+          base="https://github.com/$GH_REPO/releases/download/$tag"
+          mkdir -p verified
+          for name in transport-image.png transport-video.mp4; do
+            curl --fail --location --retry 3 --max-time 45 "$base/$name" -o "verified/$name"
+            cmp "media-test/$name" "verified/$name"
+            echo "VERIFIED_PUBLIC_MEDIA $base/$name"
+          done
+          ffprobe -v error -show_entries stream=codec_name,width,height -of json verified/transport-video.mp4
