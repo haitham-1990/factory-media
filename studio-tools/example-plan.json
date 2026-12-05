@@ -1,0 +1,86 @@
+{
+  "language": "ar",
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "publication_mode": "manual-review",
+  "work_authorized": false,
+  "elevenlabs_authorized": false,
+  "assets": [
+    {
+      "id": "earthrise",
+      "title": "Apollo 8 Earthrise",
+      "creator": "NASA / William Anders",
+      "source": "https://images.nasa.gov/details/as08-14-2383",
+      "license": "NASA usage guidelines; manual clearance pending",
+      "credit": "NASA / William Anders",
+      "modifications": "crop and animation",
+      "rights_review": "pending",
+      "commercial_use": false,
+      "adaptation_allowed": false
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "التقط وليام أندرس صورة شروق الأرض خلال أبولو ٨",
+      "sources": [
+        "https://images.nasa.gov/details/as08-14-2383"
+      ],
+      "fact_review": "pending"
+    }
+  ],
+  "shots": [
+    {
+      "scene": "archive-hero",
+      "camera": "push-soft",
+      "type": "rise-soft",
+      "transition": "wipe-right",
+      "texture": "paper-ivory",
+      "frames": 180,
+      "narrative_purpose": "الخطاف",
+      "visual_action": "تحريك الصورة الأصلية",
+      "assets": [
+        "earthrise"
+      ],
+      "claims": [
+        "c1"
+      ]
+    },
+    {
+      "scene": "science-orbit",
+      "camera": "pull-soft",
+      "type": "rise-soft",
+      "transition": "fade-soft",
+      "texture": "grid-coordinate",
+      "frames": 180,
+      "narrative_purpose": "شرح المشهد",
+      "visual_action": "مدار توضيحي",
+      "assets": [],
+      "claims": [
+        "c1"
+      ],
+      "is_composite": true,
+      "illustration_label": "رسم توضيحي غير مقياسي"
+    },
+    {
+      "scene": "editorial-payoff",
+      "camera": "push-soft",
+      "type": "rise-soft",
+      "transition": "flash-dark",
+      "texture": "paper-ivory",
+      "frames": 180,
+      "narrative_purpose": "الخاتمة",
+      "visual_action": "إظهار الصورة",
+      "assets": [
+        "earthrise"
+      ],
+      "claims": [
+        "c1"
+      ]
+    }
+  ],
+  "approval": {}
+}
