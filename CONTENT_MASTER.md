@@ -1,0 +1,35 @@
+# CONTENT MASTER — VOX Studio
+Version 0.1 | 2026-12-06 | working direction; final artistic approval pending.
+Single entry point for every content production task. Read this file from vox-studio at the start of every run, then follow relevant linked skills. Never rely solely on conversation memory. If inaccessible, stop production for publication and report. User instructions and explicit publication permission take precedence. Do not modify approved identity without approval.
+## Editorial
+Arabic personal accounts X and Instagram. Education/development 40%, AI/technology 30%, Oman/development/economics 30%. Exclude general science/math and knowledge stories. Research original studies, official statistics and credible reporting; record links, dates, context and uncertainty. Three distinct creative concepts before selecting one. Avoid recycled topics and generic layouts.
+## Theme: الورق الناطق / Editorial Archive Collage
+Real licensed photographs only for photographic cutouts; no generated substitutes unless explicitly requested. Quiet aged ivory archival paper, subtle grain, ample negative space. Ink #12323B, teal #207D7F, orange #D75B20, ivory #F7F0E3. Use one accent per scene where practical. Noto Sans Arabic bold/regular, connected RTL shaping; verify Latin glyphs with Noto Sans. Strong short headlines, clear hierarchy, one dominant image and usually 1–3 supporting elements. Diagrams, arrows and charts only for meaning. No fixed top marker, progress bar, repeated footer, unnecessary frames, decorative clutter or repetitive brain images. Vary scale, angle, composition and visual metaphor. [Design rules](studio-v2/DESIGN.md).
+## Visual reference register
+Theme preview and six classroom scenes received positive directional feedback, but final reference approval pending. Do not label them approved. Published trial (transport verified, not artistic benchmark): [learning paradox image](https://github.com/haitham-1990/factory-media/releases/download/vox-x-learning-47564760666-1/learning-paradox.png). User explicitly said image/video quality still needs improvement. Add a small set of durable, rights-cleared reference images only after explicit approval; store revision, URL and feedback here. Do not treat trial publication as artistic approval.
+## Visual source registry
+- https://commons.wikimedia.org/ — real photos, historical material, maps; check each file license and author.
+- https://openverse.org/ — discovery of openly licensed media; verify original host and license.
+- https://archive.org/ — archival photographs and footage; item-specific rights, not automatically public domain.
+- https://images.nasa.gov/ — relevant space imagery; check third-party material and usage restrictions.
+- https://www.loc.gov/pictures/ — archival photography; rights advisory per item.
+- https://www.si.edu/openaccess — CC0 items only where marked.
+- https://www.pexels.com/ and https://unsplash.com/ — photos; verify current terms, depicted persons, trademarks and restrictions.
+- https://www.naturalearthdata.com/ — geographic base data; verify accuracy and boundaries.
+- https://www.behance.net/ , https://www.pinterest.com/ , https://vimeo.com/ , https://www.youtube.com/ — inspiration and study only; not blanket reuse licenses. Do not claim viewing inaccessible videos.
+For each asset record original URL, author, license, date, modifications, attribution and restrictions. Prefer CC0/public domain or compatible attribution licenses; reject unknown, NC for commercial use, ND for adaptations. Check privacy and contextual accuracy; label illustrative composites. No unlicensed stock or scraping around access controls.
+## Research sources
+https://www.moe.gov.om/ ; https://www.ncsi.gov.om/ ; https://www.oman2040.om/ ; https://www.unesco.org/ ; https://www.oecd.org/ ; https://www.worldbank.org/ ; https://www.crossref.org/ ; https://www.pnas.org/ ; original peer-reviewed papers and official releases. Verify current links and actual source content; these are discovery entry points, not evidence for claims.
+## Motion and sound
+Use independent layered photo cutouts, purposeful camera movement, 2.5D parallax, pivot/parenting, puppet rigging and secondary motion where appropriate. Object-driven transitions, match cuts, motivated paper reveals, kinetic Arabic typography, readable holds, varied shot sizes. Never invent missing photographic body parts or misrepresent historical events. Sound: original synthesized or licensed cues, restrained, synchronized; no ElevenLabs or paid service or Work without permission.
+## Skills and executable routes
+- [Creative direction pack](studio-skills/creative-direction-pack/SKILL.md): Video Shotcraft, Bang Motion, DESIGN.md, Emil Kowalski, Map Animation, DemoLab, Tone.js, Chrome DevTools, Modern Web Guidance; OpenMontage and React Bits reference only.
+- [Cutout Pro](studio-skills/cutout-pro/SKILL.md) and [cutout code](studio-tools/cutout_pro.py): BiRefNet, SAM2, PyMatting, ViTMatte; verify checkpoint licenses and inspect masks.
+- [Reference acquisition](studio-tools/install_creative_pack.py), [runtime dependencies](studio-tools/creative-runtime/package.json), [studio-v2](studio-v2/), [studio-tools](studio-tools/), [studio-skills](studio-skills/): locate relevant presets, Remotion, FFmpeg, HyperFrames; use only tested routes or test first. GitHub runners ephemeral; acquisition not permanent installation. Review dependency and license audit. Original sound via Tone.js/FFmpeg, no copied music.
+- [Image rendering example](studio-tools/render_learning_paradox.py) is a technical example, not a mandatory layout.
+## Quality gate
+Review three concepts, then inspect actual exported image/video at mobile size and full resolution. Check Arabic shaping, contrast, spacing, crop, alpha edges, factual and chart accuracy, source rights, visual novelty, motion continuity, reading time, sound levels and playback. Reject clutter, generic template look, repeated elements, synthetic photo substitutions, unreadable text and weak metaphors. Score concept, clarity, composition, craft, accuracy and originality 1–5 each; proposed internal threshold >=25/30 and no dimension below 4, plus mandatory rights/facts checks. Scores are self-review, not user approval. Revise before delivery. Record user feedback and reasons for rejection. No automatic publication until explicit authorization; current theme final approval pending.
+## Delivery
+Use GitHub Actions to render; verified public GitHub Releases transport to Buffer. Public repo: never commit secrets, private photos or unpublished sensitive materials. Publish only authorized final content; check Buffer status, do not claim platform permalink unless returned. Adapt captions and dimensions to platform. No recurring posting authorization implied by previous one-off posts.
+## Learning
+Study actual accessible references and implement original improvements; record source, test evidence, before/after and limitations. Do not change theme or publish as part of learning. Keep main branch untouched.
