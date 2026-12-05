@@ -1,0 +1,37 @@
+name: X learning paradox editorial image
+on:
+  push:
+    branches: [vox-studio]
+    paths: ['.github/workflows/x-learning-paradox.yml']
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install image rendering dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-noto-core
+          python -m pip install Pillow
+      - run: python studio-tools/render_learning_paradox.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: learning-paradox-review
+          path: out/
+          retention-days: 1
+      - name: Host completed editorial image
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag="vox-x-learning-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          gh release create "$tag" out/learning-paradox.png --target "$GITHUB_SHA" --prerelease --title "Learning paradox editorial image" --notes "Photograph: Studying.jpg, Gnarlycraig / Wikimedia Commons, public domain. Illustrative photograph, not study participants. Study: https://doi.org/10.1073/pnas.1821936116"
+          url="https://github.com/$GH_REPO/releases/download/$tag/learning-paradox.png"
+          curl --fail --location --retry 3 --max-time 45 "$url" -o checked.png
+          cmp checked.png out/learning-paradox.png
+          echo "VERIFIED_IMAGE $url"
