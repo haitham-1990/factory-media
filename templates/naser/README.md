@@ -1,0 +1,15 @@
+# أداة بناء فيديوهات ناصر (HyperFrames)
+
+قالب ثابت يُعاد استخدامه لتوفير الاستهلاك (قرار هيثم 2026-12-05): غيّر النص والأصول والتوقيت فقط.
+
+## التجهيز (مرة لكل تشغيل)
+1. انسخ هذا المجلد إلى مجلد العمل: `hfb.py` بجانبه مجلدان:
+   - `w/` : `cd w && npm i @fontsource/cairo @fontsource/tajawal`
+   - `tpl/` : فكّ `templates/قالب-الفيديو-2.zip` (يحتوي assets/gsap.min.js وassets/portrait.jpg وhyperframes.json وmeta.json وpackage.json)
+2. انسخ مثال السلسلة إلى مجلد اليوم (مثلًا `sun/build.py`) وعدّل: النص، كلمات التوقيت (من التفريغ)، الأصول، المشاهد.
+3. `python3 build.py` ثم `npx hyperframes check --json` ثم snapshots ثم رندر واحد `render --sdr --quiet -o`.
+
+## المحتوى
+- `hfb.py`: الصنف Video (prep_video/prep_img، window بانتقالات fade|drop|slide|iris|star|glow|cut، sfx، subtitles، endcard، write) ومساعدات clean_words وapply_subs وgroup.
+- `build-A-example.py`: حلقة A (السبورة) — أنماط التعلّم م1ح2.
+- `build-C-example.py`: حلقة C (العلم كضوء) — ED138.
