@@ -1,0 +1,11 @@
+{
+  "name": "vox-creative-runtime",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Optional isolated creative tooling; no paid API or external MCP connection",
+  "dependencies": {
+    "tone": "15.1.22",
+    "@google/design.md": "0.4.0",
+    "chrome-devtools-mcp": "1.15.0"
+  }
+}
