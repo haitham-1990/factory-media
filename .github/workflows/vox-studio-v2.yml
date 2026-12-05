@@ -1,0 +1,90 @@
+name: VOX Studio v2 production validation
+on:
+  push:
+    branches: [vox-studio]
+    paths: ['.github/workflows/vox-studio-v2.yml','studio-v2/**']
+permissions:
+  contents: read
+concurrency:
+  group: vox-studio-v2
+  cancel-in-progress: true
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: studio-v2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install render dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-core
+          mkdir -p out public
+          npm install --no-audit --no-fund
+          npm list --depth=0 > out/engine-versions.txt
+          cp package-lock.json out/
+      - name: Search four libraries and retrieve exact NASA assets
+        run: python media_hunter.py --query "Apollo 8" --demo
+      - name: Generate original sound library
+        run: python generate_sfx.py
+      - name: Validate preset inventory
+        run: |
+          node --experimental-strip-types --disable-warning=ExperimentalWarning --input-type=module <<'JS'
+          import {catalog} from './src/catalog.ts';
+          import fs from 'node:fs';
+          const counts=Object.fromEntries(Object.entries(catalog).map(([k,v])=>[k,v.length]));
+          const expected={scenes:25,transitions:30,cameras:15,typography:20,dataPresets:20,maps:15,textures:25,sounds:50};
+          for (const k in expected) {
+            if(counts[k]!==expected[k])throw Error(k+' count mismatch');
+            if(new Set(catalog[k].map(x=>x.id)).size!==counts[k])throw Error('duplicate '+k);
+          }
+          fs.writeFileSync('out/catalog.json',JSON.stringify(catalog,null,2));
+          console.log('PRESET_COUNTS',JSON.stringify(counts));
+          JS
+          python - <<'PY'
+          import wave, pathlib, hashlib
+          files=list(pathlib.Path('public/sfx').glob('*.wav'))
+          assert len(files)==50
+          assert len({hashlib.sha256(p.read_bytes()).hexdigest() for p in files})==50
+          for p in files:
+              with wave.open(str(p)) as w: assert w.getframerate()==48000 and w.getnframes()>0
+          print("AUDIO_50_VALID")
+          PY
+      - name: Render full HD archival documentary draft
+        run: npm run render -- --log=error
+      - name: Render 25-scene gallery
+        run: npm run gallery -- --log=error
+      - name: Render all 125 remaining visual presets as low-resolution motion test
+        run: npx remotion render src/index.tsx PresetTest out/preset-motion-test.mp4 --codec=h264 --scale=.25 --every-nth-frame=3 --concurrency=3 --log=error
+      - name: Technical QA and contact sheet
+        run: |
+          ffprobe -v error -show_streams -show_format -of json out/documentary.mp4 > out/video-qc.json
+          python - <<'PY'
+          import json, pathlib
+          d=json.loads(pathlib.Path("out/video-qc.json").read_text())
+          v=next(s for s in d["streams"] if s["codec_type"]=="video")
+          assert (v["width"],v["height"],v["r_frame_rate"])==(1080,1920,"30/1"),v
+          assert any(s["codec_type"]=="audio" for s in d["streams"])
+          assert float(d["format"]["duration"])>25
+          print("VIDEO_QC_OK",v["width"],v["height"],v["r_frame_rate"],d["format"]["duration"])
+          PY
+          ffmpeg -hide_banner -loglevel error -i out/documentary.mp4 -vf "fps=1/4.5,scale=270:480,tile=3x2" -frames:v 1 out/contact-sheet.jpg
+          ffmpeg -hide_banner -i out/documentary.mp4 -af volumedetect -vn -f null - 2> out/audio-qc.txt
+      - name: Package reproducible source and sound bank
+        if: always()
+        run: |
+          mkdir -p out
+          cp -r src out/source
+          cp README.md package.json media_hunter.py generate_sfx.py out/
+          if [ -d public/sfx ]; then cp -r public/sfx out/sfx; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vox-studio-v2
+          path: studio-v2/out/
+          retention-days: 3
