@@ -1,0 +1,21 @@
+name: X editorial photo sample
+on:
+  push:
+    branches: [vox-studio]
+    paths: ['.github/workflows/x-visual-photo-test.yml']
+permissions:
+  contents: read
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: |
+          mkdir -p photo
+          curl -fL --max-time 30 -A 'EditorialSample/1.0 (CC0 Wikimedia image)' 'https://upload.wikimedia.org/wikipedia/commons/c/cf/Aerial_view_of_the_coastline_of_Muttrah.jpg' -o photo/muttrah.jpg
+          file photo/muttrah.jpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: x-editorial-photo
+          path: photo/
+          retention-days: 1
