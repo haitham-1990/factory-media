@@ -30,3 +30,4 @@
 - `python3 openverse.py get <id> out.jpg` ← ينزّل الصورة (ويكيميديا بمصغّر 1920 أو 1280) ويطبع JSON فيه سطر `credit` للنسب.
 - ابحث بالإنجليزية غالبًا (nizwa fort، muttrah souq، bahla، dhofar khareef). حد الطلبات المجاني: لا تتجاوز 15 طلبًا في التشغيل؛ السكربت ينتظر تلقائيًا عند 429.
 - تحقّق بصريًا: لا وجوه أشخاص بارزة، لا شعارات، لا نص أجنبي مشوّش؛ واحتشام اللقطة.
+- مؤثرات صوتية: `python3 openverse.py asearch "chalk writing" 8` ثم `python3 openverse.py aget <id> out.mp3`. مؤثرات فقط (Freesound)، والموسيقى مستبعدة تلقائيًا. التنزيل يحتاج أن يكون cdn.freesound.org مسموحًا في إعدادات الشبكة؛ إن رُفض فاستخدم Mixkit (sfx-index.tsv).

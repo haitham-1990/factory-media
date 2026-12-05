@@ -55,6 +55,26 @@ def get(iid, out):
                       'source': r['source'], 'page': r['foreign_landing_url'],
                       'credit': f"صورة: {r['creator'] or 'غير معروف'} / {r['source']} ({lic})"}, ensure_ascii=False))
 
+def asearch(q, n=8):
+    # مؤثرات صوتية فقط (Freesound وويكيميديا)؛ لا موسيقى أبدًا (لا Jamendo ولا ccMixter ولا أي تصنيف music)
+    url = 'https://api.openverse.org/v1/audio/?' + urllib.parse.urlencode({'q': q, 'license': 'cc0,pdm,by', 'page_size': n, 'source': 'freesound,wikimedia_audio'})
+    d = json.loads(fetch(url))
+    print(f"# {d['result_count']} نتيجة")
+    for r in d['results']:
+        if r['license'] not in ALLOWED or (r.get('category') or '') == 'music' or r.get('genres'): continue
+        print('\t'.join([r['id'], f"{r['license']} {r['license_version'] or ''}".strip(), f"{(r.get('duration') or 0)/1000:.1f}s", r['source'], (r['title'] or '')[:60], r['creator'] or '?']))
+
+def aget(iid, out):
+    r = json.loads(fetch('https://api.openverse.org/v1/audio/' + iid + '/'))
+    if r['license'] not in ALLOWED or (r.get('category') or '') == 'music' or r.get('genres'):
+        sys.exit('غير مسموح: رخصة أو موسيقى')
+    open(out, 'wb').write(fetch(r['url']))  # يتطلب السماح بـ cdn.freesound.org في إعدادات الشبكة
+    lic = f"CC BY {r['license_version']}" if r['license'] == 'by' else r['license'].upper()
+    print(json.dumps({'file': out, 'title': r['title'], 'creator': r['creator'], 'license': lic, 'page': r['foreign_landing_url'],
+                      'credit': f"مؤثر صوتي: {r['creator']} / {r['source']} ({lic})"}, ensure_ascii=False))
+
 if __name__ == '__main__':
     if sys.argv[1] == 'search': search(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 8)
     elif sys.argv[1] == 'get': get(sys.argv[2], sys.argv[3])
+    elif sys.argv[1] == 'asearch': asearch(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 8)
+    elif sys.argv[1] == 'aget': aget(sys.argv[2], sys.argv[3])
