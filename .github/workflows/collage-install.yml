@@ -1,0 +1,59 @@
+name: Collage library installation and CPU validation
+on:
+  push:
+    branches: [vox-studio]
+    paths: ['.github/workflows/collage-install.yml','studio-tools/install_collage_sources.py','studio-tools/test_collage_cutout.py']
+permissions:
+  contents: read
+jobs:
+  install-skills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install source-checked skill bundles
+        run: python studio-tools/install_collage_sources.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: collage-skill-bundles
+          path: collage-install-output/
+          retention-days: 7
+  test-tools:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      NUMBA_NUM_THREADS: '2'
+      U2NET_HOME: /tmp/vox-u2net
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU wheels
+        run: |
+          mkdir -p collage-tools-output
+          python -m pip install --only-binary=:all: "rembg[cpu]==2.0.72" "pymatting==1.1.16"
+          python -m pip check
+          python -m pip freeze > collage-tools-output/requirements-lock.txt
+      - name: Install local vector and print dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends imagemagick inkscape librsvg2-bin
+          convert -version | head -2
+          inkscape --version
+          rsvg-convert --version
+      - name: Run segmentation and alpha matting proof
+        run: python studio-tools/test_collage_cutout.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: collage-tool-tests
+          path: collage-tools-output/
+          retention-days: 7
