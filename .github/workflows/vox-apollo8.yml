@@ -1,0 +1,52 @@
+name: Apollo 8 archive retrieval
+on:
+  push:
+    branches: [media-hunter-connectivity-test]
+    paths: ['.github/workflows/vox-apollo8.yml']
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Retrieve NASA archival photos
+        run: |
+          mkdir -p apollo8
+          python - <<'PY'
+          import urllib.request as u, urllib.parse as p, json, pathlib, concurrent.futures
+          root=pathlib.Path("apollo8")
+          def fetch(url):
+            with u.urlopen(u.Request(url,headers={"User-Agent":"Editorial archive test/1.0"}),timeout=18) as r: return r.read(15000000)
+          queries={"earthrise":"AS08-14-2383","launch":"Apollo 8 launch December 1968","crew":"Apollo 8 crew portrait","moon":"Apollo 8 lunar surface 1968"}
+          def get(pair):
+            key,q=pair
+            try:
+              data=json.loads(fetch("https://images-api.nasa.gov/search?"+p.urlencode({"q":q,"media_type":"image","page_size":15,"year_start":"1968","year_end":"1969"})))
+              items=data["collection"]["items"]
+              if key=="earthrise" and not items:
+                data=json.loads(fetch("https://images-api.nasa.gov/search?"+p.urlencode({"q":"Apollo 8 Earthrise","media_type":"image","page_size":30})))
+                items=data["collection"]["items"]
+              results=[]
+              for item in items[:6]:
+                d=item["data"][0]; links=item.get("links",[])
+                url=next((l["href"] for l in links if "large" in l["href"]),None) or next((l["href"] for l in links if l.get("render")=="image"),None)
+                if not url: continue
+                try:
+                  img=fetch(url)
+                  if img[:2]!=b'\xff\xd8' and img[:4]!=b'\x89PNG': continue
+                  name=key+"_"+str(len(results))+".jpg"; (root/name).write_bytes(img)
+                  results.append({"file":name,"url":url,"metadata":d})
+                  if len(results)>=3: break
+                except Exception as e: print(key,str(e))
+              return key,results
+            except Exception as e: return key,{"error":str(e)}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool: results=dict(pool.map(get,queries.items()))
+          (root/"manifest.json").write_text(json.dumps(results,indent=2,ensure_ascii=False))
+          print(json.dumps({k:[(i["file"],i["metadata"]["title"]) for i in v] if isinstance(v,list) else v for k,v in results.items()}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apollo8-archive
+          path: apollo8/
+          retention-days: 1
