@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "note": "Verified snapshots from workflow 47548717103. These commits were downloaded and license texts checked. Reference bundles, no upstream scripts executed. Reuse only after source-specific review.",
+  "sources": [
+    {
+      "repository": "SousekiL/vox-style-video",
+      "commit": "302bc8dae33069b8fad80c6bbee23978db8f8e01",
+      "license": "MIT",
+      "files": 60,
+      "skill_count": 1
+    },
+    {
+      "repository": "galokme/MixMatter",
+      "commit": "3336cd1baf1732f16b0b70eb45710681e5a79d1e",
+      "license": "MIT",
+      "files": 8,
+      "skill_count": 2
+    },
+    {
+      "repository": "prakhar2603/collage-skill",
+      "commit": "b818d3d9ac9c481ea5005a791520a801c5aa85cd",
+      "license": "MIT",
+      "files": 12,
+      "skill_count": 1
+    },
+    {
+      "repository": "polgarp/collage-design",
+      "commit": "6789c930b256af15b9d0fffda5b8f9bcd1a931e3",
+      "license": "Apache-2.0",
+      "files": 9,
+      "skill_count": 1
+    },
+    {
+      "repository": "x3allamerican/design-skills",
+      "commit": "1933a88e96d1901f944c74eedc07ae7ad71e053f",
+      "license": "Apache-2.0",
+      "files": 103,
+      "skill_count": 100
+    },
+    {
+      "repository": "danielgatis/rembg",
+      "commit": "e5126449265131d794fa441263b2f3f9df1b78db",
+      "license": "MIT",
+      "files": 3,
+      "skill_count": 0
+    },
+    {
+      "repository": "pymatting/pymatting",
+      "commit": "6d5c4a6bed0e5672abac0bad078e594423ffe4fd",
+      "license": "MIT",
+      "files": 3,
+      "skill_count": 0
+    }
+  ],
+  "runtime": {
+    "rembg": "2.0.72",
+    "pymatting": "1.1.16",
+    "python": "3.11",
+    "model": "u2netp",
+    "model_publication_rights": "review pending"
+  },
+  "workflow": "https://github.com/haitham-1990/factory-media/actions/runs/47548717103"
+}
