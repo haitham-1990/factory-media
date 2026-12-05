@@ -1,0 +1,105 @@
+name: Cutout Pro CPU quality validation
+on:
+  push:
+    branches: [vox-studio]
+    paths: ['.github/workflows/cutout-pro.yml','studio-tools/cutout_pro.py']
+permissions:
+  contents: read
+concurrency:
+  group: cutout-pro-validation
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [birefnet, sam2, vitmatte]
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      NUMBA_NUM_THREADS: '2'
+      U2NET_HOME: /tmp/cutout-models
+      HF_HOME: /tmp/cutout-hf
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pinned CPU libraries
+        run: |
+          mkdir -p cutout-test
+          python -m pip install --only-binary=:all: "rembg[cpu]==2.0.72" "pymatting==1.1.16"
+          if [ "${{ matrix.engine }}" != "birefnet" ]; then
+            python -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
+            python -m pip install "transformers==4.57.3" safetensors
+          fi
+          python -m pip check
+          python -m pip freeze > cutout-test/requirements-lock.txt
+      - name: Download verified NASA archive sample
+        run: |
+          python - <<'PY'
+          import urllib.request as u,urllib.parse as p,json,pathlib,io
+          from PIL import Image
+          def get(url,limit=20_000_000):
+              with u.urlopen(u.Request(url,headers={"User-Agent":"Cutout-Pro/1.0 editorial QA"}),timeout=40) as r:
+                  b=r.read(limit+1)
+                  if len(b)>limit:raise ValueError("download too large")
+                  return b
+          ident="6972224"
+          result=json.loads(get("https://images-api.nasa.gov/search?"+p.urlencode({"nasa_id":ident})))
+          item=next(i for i in result["collection"]["items"] if i["data"][0]["nasa_id"]==ident)
+          link=next(l["href"] for l in item["links"] if l.get("render")=="image")
+          original=link.replace("~thumb.jpg","~large.jpg")
+          try:
+              raw=get(original);im=Image.open(io.BytesIO(raw)).convert("RGB");link=original
+          except Exception:im=Image.open(io.BytesIO(get(link))).convert("RGB")
+          original_size=im.size
+          im.thumbnail((1400,1400),Image.Resampling.LANCZOS)
+          im.save("cutout-test/source.jpg",quality=96)
+          pathlib.Path("cutout-test/source.json").write_text(json.dumps({"nasa_id":ident,"url":link,"metadata":item["data"][0],"original_size":original_size,"test_size":im.size,"publication":"manual review required"},indent=2))
+          print("SOURCE",item["data"][0]["title"],original_size,im.size)
+          PY
+      - name: Compare old and new background removal
+        if: matrix.engine == 'birefnet'
+        run: |
+          python studio-tools/cutout_pro.py cutout-test/source.jpg --model u2netp --refine none --out cutout-test/old
+          python studio-tools/cutout_pro.py cutout-test/source.jpg --model birefnet-general-lite --refine pymatting --max-side 1000 --out cutout-test/new
+      - name: Test box-guided SAM 2 segmentation
+        if: matrix.engine == 'sam2'
+        run: |
+          python - <<'PY'
+          from PIL import Image
+          import subprocess
+          w,h=Image.open("cutout-test/source.jpg").size
+          # A broad demonstration box; a human must review actual subject selection.
+          subprocess.run(["python","studio-tools/cutout_pro.py","cutout-test/source.jpg","--model","sam2","--box",str(int(w*.04)),str(int(h*.04)),str(int(w*.96)),str(int(h*.96)),"--refine","pymatting","--max-side","850","--out","cutout-test/sam2"],check=True)
+          PY
+      - name: Test ViTMatte edge refinement
+        if: matrix.engine == 'vitmatte'
+        run: python studio-tools/cutout_pro.py cutout-test/source.jpg --model birefnet-general-lite --refine vitmatte --max-side 768 --out cutout-test/vitmatte
+      - name: Record checkpoint digests
+        if: always()
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json
+          records=[]
+          for base in ["/tmp/cutout-models","/tmp/cutout-hf"]:
+              for p in pathlib.Path(base).rglob("*"):
+                  if p.is_file() and p.suffix in (".onnx",".safetensors"):
+                      with p.open("rb") as f: sha=hashlib.file_digest(f,"sha256").hexdigest()
+                      records.append({"file":str(p.relative_to(base)),"sha256":sha,"bytes":p.stat().st_size})
+          pathlib.Path("cutout-test").mkdir(exist_ok=True)
+          pathlib.Path("cutout-test/model-digests.json").write_text(json.dumps(records,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cutout-pro-${{ matrix.engine }}
+          path: cutout-test/
+          retention-days: 7
