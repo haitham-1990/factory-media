@@ -1,0 +1,74 @@
+name: VOX Studio secondary engine audit
+on:
+  push:
+    branches: [vox-studio]
+    paths: ['.github/workflows/vox-secondary-engine.yml']
+permissions:
+  contents: read
+jobs:
+  hyperframes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      CI: 'true'
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install local engine
+        run: |
+          mkdir -p hf-test output
+          cd hf-test
+          npm init -y
+          npm install --save-exact hyperframes@0.10.15 gsap --no-audit --no-fund
+          npm list --depth=0 > ../output/hyperframes-versions.txt
+          npx --no-install hyperframes --help > ../output/hyperframes-help.txt
+          cp package-lock.json ../output/hyperframes-lock.json
+      - name: Install official core skills
+        working-directory: hf-test
+        run: |
+          timeout 120 npx --no-install hyperframes skills update | tee ../output/hyperframes-skills.log
+          python - <<'PY'
+          import pathlib, shutil
+          out=pathlib.Path("../output/hyperframes-skills")
+          for root in [pathlib.Path("."),pathlib.Path.home()/".agents",pathlib.Path.home()/".claude",pathlib.Path.home()/".codex"]:
+            if not root.exists(): continue
+            for p in root.rglob("SKILL.md"):
+              if "node_modules" in p.parts: continue
+              target=out/p.parent.name
+              target.mkdir(parents=True,exist_ok=True)
+              for x in p.parent.rglob("*"):
+                if x.is_file() and x.suffix.lower() in (".md",".txt",".json") and x.stat().st_size<350000:
+                  d=target/x.relative_to(p.parent);d.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(x,d)
+          print("SKILLS",len(list(out.rglob("SKILL.md"))))
+          PY
+      - name: Retrieve selected public OpenMontage skill documents
+        if: always()
+        run: |
+          mkdir -p output
+          python - <<'PY'
+          import urllib.request as u,json,pathlib
+          repo="calesthio/OpenMontage"
+          def get(url): 
+            with u.urlopen(u.Request(url,headers={"User-Agent":"Arabic-documentary-studio/1.0"}),timeout=20) as r:return r.read(3500000)
+          try:
+            meta=json.loads(get("https://api.github.com/repos/"+repo))
+            sha=json.loads(get("https://api.github.com/repos/"+repo+"/commits/"+meta["default_branch"]))["sha"]
+            tree=json.loads(get("https://api.github.com/repos/"+repo+"/git/trees/"+sha+"?recursive=1"))
+            paths=[i["path"] for i in tree["tree"] if i["type"]=="blob" and i.get("size",0)<350000 and (i["path"].lower().endswith("/skill.md") or i["path"].lower() in ["license","license.md","readme.md"])]
+            dest=pathlib.Path("output/openmontage-reference")
+            n=0
+            for path in paths[:45]:
+              try:
+                p=dest/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(get("https://raw.githubusercontent.com/"+repo+"/"+sha+"/"+path));n+=1
+              except Exception:pass
+            pathlib.Path("output/openmontage-report.json").write_text(json.dumps({"repo":repo,"commit":sha,"license":(meta.get("license") or {}).get("spdx_id"),"docs":n,"status":"reference only; engine not installed"},indent=2))
+            print("OPENMONTAGE",n)
+          except Exception as e: print("OPENMONTAGE_ERROR",e)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vox-secondary-engine
+          path: output/
+          retention-days: 3
