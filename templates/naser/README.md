@@ -24,3 +24,9 @@
 ## الكاروسيل والستوري (بدل Canva)
 - `carousel-example.html` (شرائح 1080×1350 + ستوري) و`stories-example.html` (ستوري 1080×1920 بأسلوبي «صح ولا خطأ» و«لغز من أنا؟»): انسخ وغيّر النص والصورة (img/) فقط. الخطوط من `../w/node_modules/@fontsource`.
 - `shot.js`: لقطة Playwright لعنصر بالمعرّف: `node shot.js /abs/path/file.html outDir id1,id2` (PNG لكل معرّف، ثم حوّل إلى JPG بـ ffmpeg).
+
+## صور مفتوحة الحقوق (Openverse: Flickr وويكيميديا والمتاحف)
+- `python3 openverse.py search "nizwa fort" 8` ← المعرّف والرخصة والمقاس والمصدر والعنوان والمصوّر (cc0 وpdm وby فقط).
+- `python3 openverse.py get <id> out.jpg` ← ينزّل الصورة (ويكيميديا بمصغّر 1920 أو 1280) ويطبع JSON فيه سطر `credit` للنسب.
+- ابحث بالإنجليزية غالبًا (nizwa fort، muttrah souq، bahla، dhofar khareef). حد الطلبات المجاني: لا تتجاوز 15 طلبًا في التشغيل؛ السكربت ينتظر تلقائيًا عند 429.
+- تحقّق بصريًا: لا وجوه أشخاص بارزة، لا شعارات، لا نص أجنبي مشوّش؛ واحتشام اللقطة.
