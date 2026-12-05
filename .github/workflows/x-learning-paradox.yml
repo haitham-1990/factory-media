@@ -2,7 +2,7 @@ name: X learning paradox editorial image
 on:
   push:
     branches: [vox-studio]
-    paths: ['.github/workflows/x-learning-paradox.yml']
+    paths: ['.github/workflows/x-learning-paradox.yml','studio-tools/render_learning_paradox.py']
 permissions:
   contents: write
 jobs:
