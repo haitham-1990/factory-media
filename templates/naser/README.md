@@ -23,4 +23,4 @@
 
 ## الكاروسيل والستوري (بدل Canva)
 - `carousel-example.html` (شرائح 1080×1350 + ستوري) و`stories-example.html` (ستوري 1080×1920 بأسلوبي «صح ولا خطأ» و«لغز من أنا؟»): انسخ وغيّر النص والصورة (img/) فقط. الخطوط من `../w/node_modules/@fontsource`.
-- `shot.js`: لقطة Playwright لعنصر بالمعرّف: `node shot.js file.html elementId out.jpg`.
+- `shot.js`: لقطة Playwright لعنصر بالمعرّف: `node shot.js /abs/path/file.html outDir id1,id2` (PNG لكل معرّف، ثم حوّل إلى JPG بـ ffmpeg).
