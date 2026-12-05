@@ -13,3 +13,10 @@
 - `hfb.py`: الصنف Video (prep_video/prep_img، window بانتقالات fade|drop|slide|iris|star|glow|cut، sfx، subtitles، endcard، write) ومساعدات clean_words وapply_subs وgroup.
 - `build-A-example.py`: حلقة A (السبورة) — أنماط التعلّم م1ح2.
 - `build-C-example.py`: حلقة C (العلم كضوء) — ED138.
+
+## فهارس الوسائط (لا تُقرأ كاملة أبدًا)
+- `media-index.tsv`: مقاطع وصور Pexels من المكتبتين (c = ما وراء السبورة، g = العامة). ابحث بـ grep فقط، مثل:
+  `grep -i -E "chalk|classroom" media-index.tsv | awk -F'\t' '$4=="عمودي"' | head -15`
+- `sfx-index.tsv`: مؤثرات Mixkit حسب الفئة (bell, chime, click, clock, erase, magic, notification, paper, pencil, pop, sea, shimmer, sparkle, tape, transition, whoosh, wind, writing):
+  `grep -P "^whoosh\t" sfx-index.tsv | head -10`
+- تحديث `media-index.tsv`: يوم السبت فقط، من جداول Drive (download_file_content إلى ملف ثم نفس الأعمدة)، وسجّل المستخدم في العمود الأخير.
