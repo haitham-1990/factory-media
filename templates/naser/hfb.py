@@ -86,7 +86,8 @@ class Video:
         d = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path], capture_output=True, text=True).stdout)
         d = min(d, max(0.3, self.dur - t - 0.05))
         aid = self.id('sx')
-        self.audio.append(f'<audio id="{aid}" class="clip" src="assets/sfx/{name}" data-start="{t:.2f}" data-duration="{d:.2f}" data-track-index="6" data-volume="{vol}"></audio>')
+        self._sxt = (getattr(self, '_sxt', 0) + 1) % 2
+        self.audio.append(f'<audio id="{aid}" class="clip" src="assets/sfx/{name}" data-start="{t:.2f}" data-duration="{d:.2f}" data-track-index="{6 + self._sxt}" data-volume="{vol}"></audio>')
 
     # ---------- subtitles ----------
     def subtitles(self, groups, t_end, bar='#102A43'):
@@ -131,7 +132,7 @@ tl.set(["#pill-me","#pill-se","#season","#clock"],{{opacity:0}},{t0+0.3:.3f});''
 .pill{{position:absolute;top:64px;height:58px;display:flex;align-items:center;gap:12px;background:#102A43;border-radius:40px;padding:10px 28px;font-family:"Tajawal";font-weight:700;color:#F8F5F0;z-index:60;direction:rtl;white-space:nowrap}}
 #pill-me{{left:48px;font-size:30px}}
 #pill-se{{right:48px;font-size:28px;padding-right:10px}}
-.dot{{width:40px;height:40px;border-radius:50%;background:{self.accent};color:#102A43;display:flex;align-items:center;justify-content:center;font-family:"Cairo";font-weight:800;font-size:28px;line-height:1}}
+.dot{{width:40px;height:40px;border-radius:50%;background:{self.accent};color:#102A43;display:flex;align-items:center;justify-content:center;font-family:"Cairo";font-weight:800;font-size:28px;line-height:40px;overflow:visible;padding-bottom:4px}}
 #subs{{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:55;pointer-events:none}}
 .sub{{position:absolute;left:140px;width:700px;top:1372px;display:flex;justify-content:center}}
 .subin{{background:rgba(16,42,67,.8);border-radius:22px;padding:10px 26px 14px;font-family:"Tajawal";font-weight:700;font-size:46px;line-height:1.35;color:#F8F5F0;direction:rtl;text-align:center;max-width:700px}}
