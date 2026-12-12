@@ -89,6 +89,11 @@ class Video:
         self._sxt = (getattr(self, '_sxt', 0) + 1) % 2
         self.audio.append(f'<audio id="{aid}" class="clip" src="assets/sfx/{name}" data-start="{t:.2f}" data-duration="{d:.2f}" data-track-index="{6 + self._sxt}" data-volume="{vol}"></audio>')
 
+    def pills_from(self, t=2.0, ids=('#pill-me', '#pill-se', '#season')):
+        # قرار هيثم 2026-12-12: أول ثانيتين للخطاف وحده؛ الكبسولتان (وسطر الموسم) تظهران من الثانية 2 بانزلاق 0.3 ث
+        sel = '[' + ','.join(f'"{i}"' for i in ids) + ']'
+        self.js.append(f'tl.set({sel},{{opacity:0}},0);tl.fromTo({sel},{{opacity:0,y:-24}},{{opacity:1,y:0,duration:0.3,ease:"power3.out"}},{t});')
+
     # ---------- subtitles ----------
     def subtitles(self, groups, t_end, bar='#102A43'):
         # groups: list of list of (text, start, end)
