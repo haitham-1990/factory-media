@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>قالب ناصر — دفتر المختبر (خذوها مني!)</title>
+<style>
+@font-face{font-family:Cairo;src:url(Cairo.ttf);font-weight:200 1000}
+@font-face{font-family:Tajawal;src:url(Tajawal-Medium.ttf);font-weight:500}
+@font-face{font-family:Tajawal;src:url(Tajawal-Bold.ttf);font-weight:700}
+@font-face{font-family:Ruqaa;src:url(ArefRuqaa-Bold.ttf);font-weight:700}
+:root{--navy:#102A43;--teal:#2CB1BC;--paper:#F8F5F0;--gold:#D9A441;--coral:#E76F51;--copper:#C9805F;--ink:#1B1A17}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#222;font-family:Tajawal,sans-serif}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;margin:0 auto 40px}
+.cap{position:absolute;top:40px;height:58px;display:flex;align-items:center;gap:14px;padding:0 26px;border-radius:29px;background:var(--navy);box-shadow:0 6px 18px rgba(0,0,0,.3);font:700 30px/1 Tajawal;color:var(--paper);z-index:20}
+.cap.name{left:40px}.cap.series{right:40px;font-size:28px}
+.cap.series i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 24px/1 Cairo;font-style:normal;color:var(--navy)}
+.count{position:absolute;bottom:56px;left:72px;font:700 34px/1 Tajawal;z-index:20}
+.hand{font-family:Ruqaa;font-weight:700}
+.credit{position:absolute;right:72px;font:500 26px/1.3 Tajawal;z-index:20}
+
+.slide{background:#FBFCFD;background-image:linear-gradient(rgba(16,42,67,.13) 2px,transparent 2px),linear-gradient(90deg,rgba(16,42,67,.13) 2px,transparent 2px),linear-gradient(rgba(16,42,67,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(16,42,67,.06) 1px,transparent 1px);background-size:150px 150px,150px 150px,30px 30px,30px 30px;background-position:-1px -1px}
+.h-l{font:900 96px/1.15 Cairo;color:var(--navy)}
+.body{font:500 44px/1.5 Tajawal;color:#2A3B4C}
+.note{font-size:54px;color:var(--gold)}
+.box{position:absolute;right:80px;left:80px}
+.clipped{position:absolute;background:#fff;padding:16px;box-shadow:0 18px 30px rgba(16,42,67,.25)}
+.clipped .ph{width:100%;height:100%;background-size:cover;background-position:center}
+.clip{position:absolute;top:-46px;left:50%;transform:translateX(-50%);width:150px;height:90px}
+.hero .clipped{top:190px;right:110px;width:860px;height:600px;transform:rotate(1.8deg)}
+.hero .box{bottom:150px}
+.diagram svg.d{position:absolute;top:360px;left:60px;width:960px;height:660px}
+.diagram .box.top{top:170px}.diagram .box.bot{bottom:140px}
+.calc .box.top{top:170px}
+.calc .eq{position:absolute;top:470px;right:80px;left:80px;text-align:center;font:900 112px/1.3 Cairo;color:var(--navy)}
+.calc .res{position:relative;display:inline-block;color:var(--coral)}
+.calc .res svg{position:absolute;inset:-40px -60px;width:calc(100% + 120px);height:calc(100% + 80px);overflow:visible}
+.calc .box.bot{bottom:170px}
+.check .box.top{top:170px}
+.check ul{position:absolute;right:80px;left:80px;top:430px;list-style:none}
+.check li{display:flex;align-items:center;gap:34px;padding:42px 0;border-bottom:3px dashed rgba(16,42,67,.25);font:700 52px/1.3 Tajawal;color:var(--navy)}
+.check li svg{flex:0 0 84px;height:84px}
+.outro .box.top{top:200px}
+.sticky{position:absolute;right:120px;left:120px;bottom:200px;background:#FCE7A8;padding:60px 60px 70px;transform:rotate(-1.5deg);box-shadow:0 24px 34px rgba(16,42,67,.25)}
+.sticky .q{font:800 60px/1.3 Cairo;color:var(--navy);margin-bottom:20px}.sticky .a{font:700 42px/1.45 Tajawal;color:#3A4F66}
+
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></svg>
+<div id="deck"></div>
+<script>
+/* ===================== البيانات (يغيّرها ناصر فقط) — المحتوى هنا نموذج للعرض ===================== */
+const DATA = {
+  series:{name:"خذوها مني!", letter:"خ", color:"#D9A441"}, author:"أ. هيثم الجهوري", countDefault:"rgba(16,42,67,.55)",
+  credit:"الصورة: Clarisse Meyer على Unsplash",
+  slides:[
+    {layout:"hero", img:"img/galaxy.jpg", title:"أقوى زخّة شهب في السنة", note:"موعد الرصد: ليلة الأحد 13 ديسمبر"},
+    {layout:"diagram", title:"من أين تأتي؟", labels:{earth:"مدار الأرض", stream:"حطام الكويكب «فايثون»", cross:"نقطة العبور: ديسمبر"},
+     body:"تعبر الأرض كل عام حطام الكويكب، فتحترق حبّاته في الغلاف الجوي."},
+    {layout:"calc", title:"كم أسرع من الطائرة؟", a:"35", b:"0.25", unit:"كم/ث", result:"140", body:"سرعة الشهاب ÷ سرعة طائرة الركاب ≈ 140 مرة."},
+    {layout:"check", title:"قائمة الرصد", items:["مكان بعيد عن أضواء المدينة","20 دقيقة لتعتاد عيناك الظلام","لا حاجة إلى تلسكوب"]},
+    {layout:"outro", title:"احفظ المنشور لليلة الرصد", q:"هل ستخرج لمشاهدتها؟", a:"اكتب «نعم» أو «لا» في التعليقات، وتابع «خذوها مني!»."}
+  ]};
+/* ================================================================================================ */
+const AR = s => String(s).replace(/[0-9]/g, d => "٠١٢٣٤٥٦٧٨٩"[d]).replace(/\./g, "٫");
+const ar = t => String(t).replace(/[0-9][0-9.]*/g, m => AR(m));
+
+const clip = `<svg class="clip" viewBox="0 0 150 90"><rect x="15" y="40" width="120" height="40" rx="6" fill="#102A43"/><path d="M35 42 L 50 6 L 100 6 L 115 42" stroke="#9AA9B8" stroke-width="7" fill="none" stroke-linejoin="round"/></svg>`;
+const tick = `<svg viewBox="0 0 84 84"><rect x="6" y="6" width="72" height="72" rx="10" fill="none" stroke="#102A43" stroke-width="5"/><path d="M20 44 L 36 60 L 68 22" stroke="#E76F51" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)"/></svg>`;
+const L = {
+  hero: s => `<div class="clipped"><div class="ph" style="background-image:url(${s.img})"></div>${clip}</div>
+    <div class="box"><h1 class="h-l" style="font-size:112px">${s.title}</h1><p class="hand note" style="margin-top:18px">${ar(s.note)}</p></div>`,
+  diagram: s => `<div class="box top"><h2 class="h-l">${s.title}</h2></div>
+    <svg class="d" viewBox="0 0 960 660">
+      <circle cx="480" cy="330" r="34" fill="#D9A441"/><circle cx="480" cy="330" r="54" fill="#D9A441" opacity=".25"/>
+      <ellipse cx="480" cy="330" rx="300" ry="230" fill="none" stroke="#102A43" stroke-width="5"/>
+      <ellipse cx="560" cy="300" rx="420" ry="150" fill="none" stroke="#E76F51" stroke-width="6" stroke-dasharray="4 18" stroke-linecap="round" transform="rotate(-22 560 300)"/>
+      <circle cx="227" cy="208" r="26" fill="#2CB1BC" stroke="#102A43" stroke-width="5"/>
+      <circle cx="227" cy="208" r="70" fill="none" stroke="#E76F51" stroke-width="5" filter="url(#rough)"/>
+      <text x="150" y="560" font-family="Ruqaa" font-size="46" fill="#102A43">${s.labels.earth}</text>
+      <text x="930" y="110" font-family="Ruqaa" font-size="46" fill="#E76F51" text-anchor="end">${s.labels.stream}</text>
+      <text x="300" y="70" font-family="Ruqaa" font-size="46" fill="#E76F51" text-anchor="middle">${s.labels.cross}</text>
+      <path d="M260 90 C 240 120, 232 140, 230 160" stroke="#E76F51" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div class="box bot"><p class="body">${s.body}</p></div>`,
+  calc: s => `<div class="box top"><h2 class="h-l">${s.title}</h2></div>
+    <div class="eq"><div>${AR(s.a)} ${s.unit}</div><div style="color:#8798A8">÷ ${AR(s.b)} ${s.unit}</div>
+      <div style="border-top:6px solid #102A43;margin:20px 120px 10px;padding-top:30px">≈ <span class="res">${AR(s.result)}<svg viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M8 32 C 6 10, 60 2, 88 14 C 102 22, 96 50, 56 56 C 22 60, 2 48, 12 24" stroke="#E76F51" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:7px"/></svg></span></div></div>
+    <div class="box bot"><p class="body">${ar(s.body)}</p></div>`,
+  check: s => `<div class="box top"><h2 class="h-l">${s.title}</h2></div><ul>${s.items.map(t => `<li>${tick}<span>${ar(t)}</span></li>`).join("")}</ul>`,
+  outro: s => `<div class="box top"><h2 class="h-l">${s.title}</h2></div>
+    <div class="sticky"><div class="q">${s.q}</div><div class="a">${s.a}</div></div>
+    <div class="credit" style="bottom:110px;color:rgba(16,42,67,.55)">${DATA.credit}</div>`
+};
+const n = DATA.slides.length;
+document.getElementById("deck").innerHTML = DATA.slides.map((s, i) => `<section class="slide ${s.layout}">${L[s.layout](s, i)}
+  <div class="cap name">${DATA.author}</div><div class="cap series"><i style="background:${DATA.series.color}">${DATA.series.letter}</i>${DATA.series.name}</div>
+  <div class="count" style="color:${(DATA.countColor||{})[s.layout]||DATA.countDefault}">${AR(i + 1)} / ${AR(n)}</div></section>`).join("");
+</script></body></html>

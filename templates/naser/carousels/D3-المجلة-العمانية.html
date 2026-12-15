@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>قالب ناصر — المجلة العُمانية (حكاية من عُمان)</title>
+<style>
+@font-face{font-family:Cairo;src:url(Cairo.ttf);font-weight:200 1000}
+@font-face{font-family:Tajawal;src:url(Tajawal-Medium.ttf);font-weight:500}
+@font-face{font-family:Tajawal;src:url(Tajawal-Bold.ttf);font-weight:700}
+@font-face{font-family:Ruqaa;src:url(ArefRuqaa-Bold.ttf);font-weight:700}
+:root{--navy:#102A43;--teal:#2CB1BC;--paper:#F8F5F0;--gold:#D9A441;--coral:#E76F51;--copper:#C9805F;--ink:#1B1A17}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#222;font-family:Tajawal,sans-serif}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;margin:0 auto 40px}
+.cap{position:absolute;top:40px;height:58px;display:flex;align-items:center;gap:14px;padding:0 26px;border-radius:29px;background:var(--navy);box-shadow:0 6px 18px rgba(0,0,0,.3);font:700 30px/1 Tajawal;color:var(--paper);z-index:20}
+.cap.name{left:40px}.cap.series{right:40px;font-size:28px}
+.cap.series i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 24px/1 Cairo;font-style:normal;color:var(--navy)}
+.count{position:absolute;bottom:56px;left:72px;font:700 34px/1 Tajawal;z-index:20}
+.hand{font-family:Ruqaa;font-weight:700}
+.credit{position:absolute;right:72px;font:500 26px/1.3 Tajawal;z-index:20}
+
+.slide{background:#F8F5F0}
+.full{position:absolute;inset:0;background-size:cover;background-position:center}
+.fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,42,67,.55) 0%,rgba(16,42,67,0) 28%,rgba(16,42,67,.1) 42%,rgba(16,42,67,.95) 100%)}
+.band{position:absolute;right:0;left:0;height:56px;background-color:#C9805F;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56'><path d='M28 6 L34 22 L50 28 L34 34 L28 50 L22 34 L6 28 L22 22 Z' fill='none' stroke='%23F8F5F0' stroke-width='2.5'/></svg>");z-index:5}
+.mast{position:absolute;top:150px;right:80px;left:80px;text-align:center;font:1000 120px/1 Cairo;color:#F8F5F0;letter-spacing:-1px;text-shadow:0 6px 24px rgba(0,0,0,.35)}
+.issue{position:absolute;top:290px;right:0;left:0;text-align:center;font:700 34px/1 Tajawal;color:#F8F5F0}
+.cover .hl{position:absolute;bottom:170px;right:80px;left:80px}
+.cover .hl .k{display:inline-block;background:#C9805F;color:#fff;font:700 38px/1 Tajawal;padding:14px 24px;margin-bottom:22px}
+.cover .hl h1{font:900 104px/1.12 Cairo;color:#fff}
+.quote .q{position:absolute;bottom:170px;right:80px;left:80px;color:#fff}
+.quote .q .v{font:1000 230px/1 Cairo;color:#F6C9A6;text-shadow:0 6px 30px rgba(0,0,0,.5)}.quote .q p{font:800 66px/1.25 Cairo;margin-top:10px}
+.quote .q small{display:block;font:500 32px/1.3 Tajawal;opacity:.8;margin-top:20px}
+.spread .p1{position:absolute;top:150px;right:0;left:0;height:620px;background-size:cover;background-position:center}
+.spread .txt{position:absolute;top:820px;right:80px;left:80px}
+.spread .txt h2{font:900 84px/1.2 Cairo;color:var(--navy)}.spread .txt p{font:500 44px/1.55 Tajawal;color:#3A4F66;margin-top:16px}
+.spread .capt{position:absolute;top:700px;right:80px;background:#fff;font:700 32px/1 Tajawal;color:#C9805F;padding:14px 22px;z-index:3}
+.bignum{background:#C9805F}
+.bignum .v{position:absolute;top:250px;right:70px;left:70px;font:1000 380px/1 Cairo;color:#F8F5F0}
+.bignum .t{position:absolute;bottom:200px;right:80px;left:80px;font:900 92px/1.18 Cairo;color:#102A43}
+.bignum .t small{display:block;font:500 44px/1.5 Tajawal;color:#2A1F17;margin-top:18px}
+.outro .box{position:absolute;top:200px;right:80px;left:80px}.outro h2{font:900 104px/1.15 Cairo;color:var(--navy)}
+.outro .ph{position:absolute;top:470px;right:80px;left:80px;height:360px;background-size:cover;background-position:center}
+.outro .card{position:absolute;right:80px;left:80px;bottom:200px;background:var(--navy);color:#F8F5F0;padding:50px 56px}
+.outro .q{font:800 56px/1.3 Cairo;margin-bottom:16px}.outro .a{font:700 40px/1.45 Tajawal;color:rgba(248,245,240,.85)}
+
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></svg>
+<div id="deck"></div>
+<script>
+/* ===================== البيانات (يغيّرها ناصر فقط) — المحتوى هنا نموذج للعرض ===================== */
+const DATA = {
+  series:{name:"حكاية من عُمان", letter:"ح", color:"#C9805F"}, author:"أ. هيثم الجهوري", countDefault:"rgba(248,245,240,.75)",
+  countColor:{spread:"rgba(16,42,67,.5)", outro:"rgba(16,42,67,.5)", bignum:"rgba(16,42,67,.6)"},
+  credit:"الصور: Evan Wise وMayur وNiklas Weiss على Unsplash",
+  slides:[
+    {layout:"cover", img:"img/dome.jpg", mast:"حكاية من عُمان", issue:"عدد خاص: معالم عُمانية", kick:"مسقط، 2001", title:"جامع السلطان قابوس الأكبر"},
+    {layout:"quote", img:"img/minaret.jpg", v:"20 ألف", p:"مصلٍّ يتسع لهم الجامع", src:"المصدر: جريدة عُمان، 2025"},
+    {layout:"spread", img:"img/arches.jpg", capt:"الأروقة", title:"من صمّمه؟", body:"المعماري محمد صالح مكية بالتعاون مع شركة «كواد ديزاين»."},
+    {layout:"bignum", v:"+6", t:"سنوات من البناء", s:"من عام 1995 حتى افتتاحه في 4 مايو 2001."},
+    {layout:"outro", img:"img/dome.jpg", title:"هل زرت الجامع؟", q:"اكتب «نعم» أو «لا» في التعليقات", a:"وتابع «حكاية من عُمان» لحكايات عُمانية جديدة كل أسبوع."}
+  ]};
+/* ================================================================================================ */
+const AR = s => String(s).replace(/[0-9]/g, d => "٠١٢٣٤٥٦٧٨٩"[d]).replace(/\./g, "٫");
+const ar = t => String(t).replace(/[0-9][0-9.]*/g, m => AR(m));
+
+const L = {
+  cover: s => `<div class="full" style="background-image:url(${s.img})"></div><div class="fade"></div><div class="band" style="bottom:0"></div>
+    <div class="mast">${s.mast}</div><div class="issue">${s.issue}</div>
+    <div class="hl"><div class="k">${ar(s.kick)}</div><h1>${s.title}</h1></div>`,
+  quote: s => `<div class="full" style="background-image:url(${s.img})"></div><div class="fade"></div><div class="band" style="bottom:0"></div>
+    <div class="q"><div class="v">${ar(s.v)}</div><p>${s.p}</p><small>${ar(s.src)}</small></div>`,
+  spread: s => `<div class="band" style="top:0;height:40px"></div><div class="p1" style="background-image:url(${s.img})"></div><div class="capt">${s.capt}</div>
+    <div class="txt"><h2>${s.title}</h2><p>${s.body}</p></div>`,
+  bignum: s => `<div class="band" style="bottom:0;background-color:#102A43"></div><div class="v">${ar(s.v)}</div><div class="t">${s.t}<small>${ar(s.s)}</small></div>`,
+  outro: s => `<div class="band" style="top:0;height:40px"></div><div class="box"><h2>${s.title}</h2></div><div class="ph" style="background-image:url(${s.img})"></div>
+    <div class="card"><div class="q">${s.q}</div><div class="a">${s.a}</div></div><div class="credit" style="bottom:110px;color:rgba(16,42,67,.55)">${DATA.credit}</div>`
+};
+const n = DATA.slides.length;
+document.getElementById("deck").innerHTML = DATA.slides.map((s, i) => `<section class="slide ${s.layout}">${L[s.layout](s, i)}
+  <div class="cap name">${DATA.author}</div><div class="cap series"><i style="background:${DATA.series.color}">${DATA.series.letter}</i>${DATA.series.name}</div>
+  <div class="count" style="color:${(DATA.countColor||{})[s.layout]||DATA.countDefault}">${AR(i + 1)} / ${AR(n)}</div></section>`).join("");
+</script></body></html>

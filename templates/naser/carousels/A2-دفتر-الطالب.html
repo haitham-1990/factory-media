@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>قالب ناصر — دفتر الطالب (ما وراء السبورة)</title>
+<style>
+@font-face{font-family:Cairo;src:url(Cairo.ttf);font-weight:200 1000}
+@font-face{font-family:Tajawal;src:url(Tajawal-Medium.ttf);font-weight:500}
+@font-face{font-family:Tajawal;src:url(Tajawal-Bold.ttf);font-weight:700}
+@font-face{font-family:Ruqaa;src:url(ArefRuqaa-Bold.ttf);font-weight:700}
+:root{--navy:#102A43;--teal:#2CB1BC;--paper:#F8F5F0;--gold:#D9A441;--coral:#E76F51;--copper:#C9805F;--ink:#1B1A17}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#222;font-family:Tajawal,sans-serif}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;margin:0 auto 40px}
+.cap{position:absolute;top:40px;height:58px;display:flex;align-items:center;gap:14px;padding:0 26px;border-radius:29px;background:var(--navy);box-shadow:0 6px 18px rgba(0,0,0,.3);font:700 30px/1 Tajawal;color:var(--paper);z-index:20}
+.cap.name{left:40px}.cap.series{right:40px;font-size:28px}
+.cap.series i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 24px/1 Cairo;font-style:normal;color:var(--navy)}
+.count{position:absolute;bottom:56px;left:72px;font:700 34px/1 Tajawal;z-index:20}
+.hand{font-family:Ruqaa;font-weight:700}
+.credit{position:absolute;right:72px;font:500 26px/1.3 Tajawal;z-index:20}
+
+.slide{background:#FFFEFA;background-image:linear-gradient(90deg,transparent 0 948px,rgba(231,111,81,.55) 948px 951px,transparent 951px),repeating-linear-gradient(transparent 0 62px,#CFE3EA 62px 64px);background-position:0 30px}
+.holes{position:absolute;right:40px;top:0;bottom:0;width:30px}
+.holes i{position:absolute;right:0;width:30px;height:30px;border-radius:50%;background:#E8E4DA;box-shadow:inset 0 3px 4px rgba(0,0,0,.2)}
+.box{position:absolute;right:170px;left:70px}
+.h-l{font:900 92px/1.18 Cairo;color:var(--navy)}
+.hi{background:linear-gradient(transparent 45%,rgba(44,177,188,.45) 45% 90%,transparent 90%);padding:0 8px}
+.body{font:500 44px/64px Tajawal;color:#2A3B4C}
+.taped{position:absolute;background:#fff;padding:14px;box-shadow:0 16px 28px rgba(0,0,0,.2)}
+.taped .ph{width:100%;height:100%;background-size:cover;background-position:center}
+.tape{position:absolute;width:170px;height:48px;background:rgba(44,177,188,.35)}
+.hero .taped{top:180px;right:200px;width:780px;height:560px;transform:rotate(-2deg)}
+.hero .box{bottom:150px}
+.fix .box.top{top:190px}
+.fix .wrong{position:relative;margin-top:80px;font:700 58px/1.4 Tajawal;color:#7D8A96;display:inline-block}
+.fix .wrong svg{position:absolute;inset:-14px -30px;width:calc(100% + 60px);height:calc(100% + 28px)}
+.fix .redtag{font-size:52px;color:var(--coral);margin-top:10px}
+.fix .right{margin-top:100px;font:900 84px/1.25 Cairo;color:var(--navy)}
+.fix .ok{display:inline-block;vertical-align:middle;margin-left:20px}
+.sketch .box.top{top:190px}
+.sketch svg.ch{position:absolute;top:470px;left:90px;width:820px;height:640px}
+.sketch .src{position:absolute;bottom:80px;right:170px;font:500 30px/1.3 Tajawal;color:#7D8A96}
+.todo .box.top{top:190px}
+.todo ul{position:absolute;right:170px;left:70px;top:420px;list-style:none}
+.todo li{display:flex;gap:30px;align-items:center;height:128px;font:700 50px/1.3 Tajawal;color:var(--navy)}
+.todo li svg{flex:0 0 72px;height:72px}
+.outro .box.top{top:200px}
+.card{position:absolute;right:170px;left:90px;bottom:210px;background:#fff;padding:54px;box-shadow:0 20px 34px rgba(0,0,0,.18);clip-path:polygon(0 0,100% 0,100% 100%,90px 100%,0 calc(100% - 90px))}
+.card::after{content:"";position:absolute;left:0;bottom:0;width:90px;height:90px;background:linear-gradient(45deg,transparent 50%,#E8E4DA 50%)}
+.card .q{font:800 58px/1.3 Cairo;color:var(--navy);margin-bottom:20px}.card .a{font:700 42px/1.45 Tajawal;color:#3A4F66}
+
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></svg>
+<div id="deck"></div>
+<script>
+/* ===================== البيانات (يغيّرها ناصر فقط) — المحتوى هنا نموذج للعرض ===================== */
+const DATA = {
+  series:{name:"ما وراء السبورة", letter:"م", color:"#2CB1BC"}, author:"أ. هيثم الجهوري", countDefault:"rgba(16,42,67,.5)",
+  credit:"الصورة: Yen Vu على Unsplash",
+  slides:[
+    {layout:"hero", img:"img/desk.jpg", title:"القراءة المتكررة <span class='hi'>تخدعك</span>", body:"تشعر أنك حفظت الدرس، ثم يختفي في الاختبار."},
+    {layout:"fix", title:"صحّح طريقتك", wrong:"أعيد قراءة الدرس حتى أحفظه", tag:"خطأ شائع!", right:"أغلق الكتاب وأسترجع ما أتذكره"},
+    {layout:"sketch", title:"ماذا بقي بعد أسبوع؟", a:{v:80, l:"الاسترجاع"}, b:{v:36, l:"إعادة القراءة"}, src:"المصدر: كاربيك وروديغر، 2008"},
+    {layout:"todo", title:"خطة الليلة", items:["أقرأ الدرس مرة واحدة بتركيز","أغلق الكتاب وأكتب ما أتذكره","أفتح الكتاب وأصحّح ما نسيته"]},
+    {layout:"outro", title:"احفظ المنشور قبل اختبارك القادم", q:"ما طريقتك في المذاكرة؟", a:"اكتب «قراءة» أو «استرجاع» في التعليقات، وتابع «ما وراء السبورة»."}
+  ]};
+/* ================================================================================================ */
+const AR = s => String(s).replace(/[0-9]/g, d => "٠١٢٣٤٥٦٧٨٩"[d]).replace(/\./g, "٫");
+const ar = t => String(t).replace(/[0-9][0-9.]*/g, m => AR(m));
+
+const holes = `<div class="holes">${[200,520,840,1160].map(y => `<i style="top:${y}px"></i>`).join("")}</div>`;
+const X = `<svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M4 26 L 96 4 M4 4 L 96 26" stroke="#E76F51" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:6px" filter="url(#rough)"/></svg>`;
+const OK = `<svg class="ok" width="80" height="70" viewBox="0 0 80 70"><path d="M8 38 L 30 60 L 74 8" stroke="#2CB1BC" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)"/></svg>`;
+const box = done => `<svg viewBox="0 0 72 72"><rect x="5" y="5" width="62" height="62" rx="8" fill="none" stroke="#102A43" stroke-width="5" filter="url(#rough)"/>${done ? `<path d="M16 38 L 30 52 L 58 18" stroke="#2CB1BC" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` : ""}</svg>`;
+const L = {
+  hero: s => `${holes}<div class="taped"><div class="ph" style="background-image:url(${s.img})"></div><span class="tape" style="top:-20px;right:60px;transform:rotate(-6deg)"></span><span class="tape" style="top:-20px;left:60px;transform:rotate(5deg)"></span></div>
+    <div class="box"><h1 class="h-l" style="font-size:108px">${s.title}</h1><p class="body" style="margin-top:20px">${s.body}</p></div>`,
+  fix: s => `${holes}<div class="box top"><h2 class="h-l">${s.title}</h2>
+    <div><div class="wrong">${s.wrong}${X}</div></div><div class="hand redtag">${s.tag}</div>
+    <div class="right">${OK}<span class="hi">${s.right}</span></div></div>`,
+  sketch: s => {
+    const H = 420, ha = s.a.v / 100 * H, hb = s.b.v / 100 * H;
+    return `${holes}<div class="box top"><h2 class="h-l">${s.title}</h2></div>
+    <svg class="ch" viewBox="0 0 820 640" filter="url(#rough)">
+      <path d="M40 520 H 800" stroke="#102A43" stroke-width="5"/>
+      <rect x="470" y="${520 - ha}" width="220" height="${ha}" fill="rgba(44,177,188,.45)" stroke="#102A43" stroke-width="5"/>
+      <rect x="130" y="${520 - hb}" width="220" height="${hb}" fill="rgba(231,111,81,.25)" stroke="#102A43" stroke-width="5"/>
+      <text x="580" y="${490 - ha}" font-family="Cairo" font-weight="900" font-size="84" text-anchor="middle" fill="#102A43">${AR(s.a.v)}٪</text>
+      <text x="240" y="${490 - hb}" font-family="Cairo" font-weight="900" font-size="84" text-anchor="middle" fill="#102A43">${AR(s.b.v)}٪</text>
+      <text x="580" y="590" font-family="Tajawal" font-weight="700" font-size="44" text-anchor="middle" fill="#102A43">${s.a.l}</text>
+      <text x="240" y="590" font-family="Tajawal" font-weight="700" font-size="44" text-anchor="middle" fill="#102A43">${s.b.l}</text>
+    </svg><div class="src">${ar(s.src)}</div>`;
+  },
+  todo: s => `${holes}<div class="box top"><h2 class="h-l">${s.title}</h2></div><ul>${s.items.map((t, k) => `<li>${box(k < 2)}<span>${t}</span></li>`).join("")}</ul>`,
+  outro: s => `${holes}<div class="box top"><h2 class="h-l">${s.title}</h2></div><div class="card"><div class="q">${s.q}</div><div class="a">${s.a}</div></div>
+    <div class="credit" style="bottom:110px;color:rgba(16,42,67,.5)">${DATA.credit}</div>`
+};
+const n = DATA.slides.length;
+document.getElementById("deck").innerHTML = DATA.slides.map((s, i) => `<section class="slide ${s.layout}">${L[s.layout](s, i)}
+  <div class="cap name">${DATA.author}</div><div class="cap series"><i style="background:${DATA.series.color}">${DATA.series.letter}</i>${DATA.series.name}</div>
+  <div class="count" style="color:${(DATA.countColor||{})[s.layout]||DATA.countDefault}">${AR(i + 1)} / ${AR(n)}</div></section>`).join("");
+</script></body></html>

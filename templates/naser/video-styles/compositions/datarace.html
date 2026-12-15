@@ -1,0 +1,44 @@
+<template>
+<style>
+
+@font-face{font-family:'Cairo';src:url('assets/fonts/Cairo.ttf');font-weight:200 1000}
+@font-face{font-family:'Tajawal';src:url('assets/fonts/Tajawal-Bold.ttf');font-weight:700}
+@font-face{font-family:'Aref Ruqaa';src:url('assets/fonts/ArefRuqaa-Bold.ttf');font-weight:700}
+
+#root{position:absolute;inset:0;overflow:hidden;direction:rtl}
+
+#dr-bg{position:absolute;inset:0;background:#F8F5F0}
+#dr-title{position:absolute;right:240px;left:150px;top:340px;font:900 80px/1.25 'Cairo';color:#102A43}
+#dr-note{position:absolute;right:240px;top:550px;font:700 34px/1 'Tajawal';color:#5F6C79}
+.dr-row{position:absolute;right:300px;left:150px;height:170px}
+.dr-lbl{position:absolute;right:0;top:0;font:800 58px/1 'Cairo';color:#102A43}
+.dr-track{position:absolute;right:0;left:0;top:80px;height:74px;background:#E6E2DA;border-radius:28px;overflow:hidden}
+.dr-bar{position:absolute;right:0;top:0;bottom:0;border-radius:28px;transform-origin:100% 50%}
+.dr-val{position:absolute;left:0;top:0;font:900 62px/1 'Cairo';color:#102A43}
+
+</style>
+<div id="root" data-composition-id="datarace" data-width="1080" data-height="1920" data-composition-variables='[{"id": "title", "type": "string", "label": "العنوان", "default": "أي زخّة شهب أغزر؟"}, {"id": "note", "type": "string", "label": "ملاحظة", "default": "أرقام توضيحية في القالب"}]'>
+
+<div id="dr-bg" class="clip" data-start="0" data-duration="6"></div>
+<div id="dr-title" class="clip" data-start="0" data-duration="6" data-var-text="title">أي زخّة شهب أغزر؟</div>
+<div id="dr-note" class="clip" data-start="0" data-duration="6" data-var-text="note">أرقام توضيحية في القالب</div>
+<div class="dr-row clip" id="dr-r1" data-start="0" data-duration="6" style="top:660px"><div class="dr-lbl">التوأميات</div><div class="dr-val" id="dr-v1">٠</div><div class="dr-track"><div class="dr-bar" id="dr-b1" style="width:100%;background:#D9A441"></div></div></div>
+<div class="dr-row clip" id="dr-r2" data-start="0" data-duration="6" style="top:860px"><div class="dr-lbl">الرباعيات</div><div class="dr-val" id="dr-v2">٠</div><div class="dr-track"><div class="dr-bar" id="dr-b2" style="width:100%;background:#2CB1BC"></div></div></div>
+<div class="dr-row clip" id="dr-r3" data-start="0" data-duration="6" style="top:1060px"><div class="dr-lbl">البرشاويات</div><div class="dr-val" id="dr-v3">٠</div><div class="dr-track"><div class="dr-bar" id="dr-b3" style="width:100%;background:#E76F51"></div></div></div>
+
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+const AR = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const DATA = [150, 110, 100]; const MAX = Math.max(...DATA);
+DATA.forEach((v,i)=>{ const k=i+1;
+  tl.fromTo('#dr-b'+k, {scaleX:0}, {scaleX:v/MAX, duration:2.4, ease:'power3.out'}, 0.6+i*0.15);
+  const o={n:0}; tl.to(o,{n:v,duration:2.4,ease:'power3.out',onUpdate:()=>{document.querySelector('#dr-v'+k).textContent=AR(Math.round(o.n));}},0.6+i*0.15);
+});
+tl.fromTo('#dr-title', {opacity:0, filter:'blur(8px)'}, {opacity:1, filter:'blur(0px)', duration:0.2, ease:'power4.out'}, 0.1);
+tl.fromTo('#dr-r1 .dr-lbl', {color:'#102A43'}, {color:'#B5821F', duration:0.3}, 3.2);
+
+window.__timelines["datarace"] = tl;
+</script>
+</template>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>قالب كاروسيل ناصر — الكولاج (حكاية من عُمان)</title>
+<style>
+/* ========= قالب «الكولاج» — كاروسيل 1080×1350 لسلسلة «حكاية من عُمان» =========
+   يُملأ من DATA فقط. الطبقات: ورقة مجعّدة ← صورة ممزقة الحافة بشريط لاصق ← بولارويد ← تعليقات
+   (شريط عنوان أسود، تظليل أصفر للرقم، ملاحظة بخط اليد، دائرة وسهم مرجاني). */
+@font-face{font-family:Cairo;src:url(Cairo.ttf);font-weight:200 1000}
+@font-face{font-family:Tajawal;src:url(Tajawal-Medium.ttf);font-weight:500}
+@font-face{font-family:Tajawal;src:url(Tajawal-Bold.ttf);font-weight:700}
+@font-face{font-family:Ruqaa;src:url(ArefRuqaa-Bold.ttf);font-weight:700}
+:root{--navy:#102A43;--paper:#F8F5F0;--ink:#1B1A17;--coral:#E76F51;--yellow:#F6D34A;--series:#C9805F}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#222;font-family:Tajawal,sans-serif;color:var(--ink)}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;margin:0 auto 40px;background:url(img/paper.jpg) center/cover}
+.cap{position:absolute;top:40px;height:58px;display:flex;align-items:center;gap:14px;padding:0 26px;border-radius:29px;background:var(--navy);box-shadow:0 6px 18px rgba(0,0,0,.3);font:700 30px/1 Tajawal;color:var(--paper);z-index:9}
+.cap.name{left:40px}.cap.series{right:40px;font-size:28px}
+.cap.series i{width:40px;height:40px;border-radius:50%;background:var(--series);color:var(--navy);display:grid;place-items:center;font:800 24px/1 Cairo;font-style:normal}
+.count{position:absolute;bottom:56px;left:72px;font:700 34px/1 Tajawal;color:rgba(27,26,23,.55);z-index:9}
+/* صورة ممزقة الحافة بإطار أبيض */
+.torn{position:absolute;filter:drop-shadow(0 18px 22px rgba(0,0,0,.35))}
+.torn .in{position:absolute;inset:0;background:#fff}
+.torn .img{position:absolute;inset:16px;background-size:cover;background-position:center}
+.tape{position:absolute;width:190px;height:52px;background:rgba(236,224,190,.78);box-shadow:0 2px 4px rgba(0,0,0,.15);z-index:3}
+/* بولارويد */
+.pola{position:absolute;background:#fff;padding:18px 18px 90px;box-shadow:0 20px 30px rgba(0,0,0,.35);z-index:2}
+.pola div{width:100%;height:100%;background-size:cover;background-position:center}
+.pola span{position:absolute;bottom:22px;right:0;left:0;text-align:center;font:700 46px/1 Ruqaa;color:#333}
+/* شريط عنوان أسود */
+.strip{display:inline-block;background:var(--ink);color:#fff;font:900 92px/1.18 Cairo;padding:10px 34px 22px;box-decoration-break:clone;-webkit-box-decoration-break:clone;transform:rotate(-1.5deg)}
+.hl{background:linear-gradient(transparent 52%,var(--yellow) 52% 92%,transparent 92%);padding:0 10px}
+.hand{font:700 52px/1.3 Ruqaa;color:var(--coral)}
+.scrap{position:absolute;background:#FFFDF6;padding:40px 46px;box-shadow:0 14px 24px rgba(0,0,0,.25);clip-path:polygon(0 4%,8% 0,22% 3%,40% 0,58% 2%,76% 0,92% 3%,100% 1%,99% 96%,86% 100%,70% 97%,52% 100%,34% 97%,16% 100%,0 97%)}
+.body{font:500 44px/1.5 Tajawal;color:#2B2925}
+/* hero */
+.hero .torn{top:150px;right:60px;width:760px;height:900px;transform:rotate(2.5deg)}
+.hero .pola{bottom:200px;left:60px;width:400px;height:480px;transform:rotate(-6deg)}
+.hero .title{position:absolute;bottom:120px;right:60px;left:200px;z-index:4}
+.hero .kick{position:absolute;top:170px;left:70px;z-index:4;transform:rotate(-4deg)}
+/* stat */
+.stat .num{position:absolute;top:230px;right:70px;font:1000 300px/1 Cairo;color:var(--ink)}
+.stat .lbl{position:absolute;top:580px;right:80px;font:800 70px/1.2 Cairo}
+.stat .torn{bottom:150px;left:70px;width:560px;height:520px;transform:rotate(-3deg)}
+.stat .scrap{bottom:250px;right:60px;width:440px;transform:rotate(2deg)}
+.circle{position:absolute;pointer-events:none;z-index:5}
+/* timeline */
+.timeline .head{position:absolute;top:170px;right:60px;left:60px}
+.tl-card{position:absolute;width:420px;background:#FFFDF6;padding:40px 40px 46px;box-shadow:0 14px 24px rgba(0,0,0,.25);text-align:center}
+.tl-card .y{font:1000 130px/1 Cairo}
+.tl-card p{font:700 44px/1.3 Tajawal;margin-top:16px}
+.timeline .arrowsvg{position:absolute;top:760px;left:300px;width:480px;height:200px}
+.timeline .note{position:absolute;top:880px;right:330px;width:420px;text-align:center;transform:rotate(-5deg)}
+.timeline .torn{bottom:100px;right:140px;width:800px;height:250px;transform:rotate(-1deg)}
+/* polaroid + note */
+.polaroid .pola{top:160px;right:90px;width:580px;height:700px;transform:rotate(3deg)}
+.polaroid .scrap{bottom:110px;left:60px;width:640px;transform:rotate(-2deg);z-index:3}
+.polaroid .scrap h3{font:800 64px/1.2 Cairo;margin-bottom:18px}
+/* outro */
+.outro .head{position:absolute;top:190px;right:60px;left:60px}
+.outro .torn{top:520px;right:340px;width:440px;height:330px;transform:rotate(-4deg)}
+.outro .card{position:absolute;right:70px;left:70px;bottom:200px;background:var(--navy);color:var(--paper);border-radius:24px;padding:50px 56px;box-shadow:0 24px 44px rgba(0,0,0,.35);transform:rotate(-1deg)}
+.outro .card .q{font:800 58px/1.3 Cairo;margin-bottom:20px}
+.outro .card .a{font:700 42px/1.45 Tajawal;color:rgba(248,245,240,.85)}
+.credit{position:absolute;bottom:120px;right:72px;font:500 26px/1.3 Tajawal;color:rgba(27,26,23,.6);z-index:9}
+</style>
+</head>
+<body>
+<div id="deck"></div>
+<script>
+/* ===================== البيانات (يغيّرها ناصر فقط) ===================== */
+const DATA = {
+  series:{name:"حكاية من عُمان", letter:"ح"}, author:"أ. هيثم الجهوري",
+  source:"المصدر: جريدة عُمان، 2025",
+  credit:"الصور: Mayur وNiklas Weiss وEvan Wise على Unsplash",
+  slides:[
+    {layout:"hero", img:"img/minaret.jpg", img2:"img/dome.jpg", pola:"مسقط، بوشر", kick:"افتُتح عام 2001",
+     title:"جامع السلطان قابوس الأكبر"},
+    {layout:"stat", num:"20 ألف", label:"مصلٍّ يتسع لهم الجامع", img:"img/arches.jpg",
+     body:"بين المصلى الرئيس والساحات الخارجية والأروقة."},
+    {layout:"timeline", title:"أكثر من ست سنوات من البناء", a:{y:"1995", p:"بدء البناء"}, b:{y:"2001", p:"الافتتاح في 4 مايو"},
+     note:"ست سنوات ونيّف", img:"img/arches.jpg"},
+    {layout:"polaroid", img:"img/arches.jpg", pola:"الأروقة", title:"من صمّمه؟",
+     body:"المعماري محمد صالح مكية بالتعاون مع شركة «كواد ديزاين»."},
+    {layout:"outro", title:"هل زرت الجامع؟", img:"img/dome.jpg",
+     q:"اكتب «نعم» أو «لا» في التعليقات", a:"وتابع «حكاية من عُمان» لحكايات عُمانية جديدة كل أسبوع."}
+  ]
+};
+/* ======================================================================= */
+const AR = s => String(s).replace(/[0-9]/g, d => "٠١٢٣٤٥٦٧٨٩"[d]).replace(/,/g, "٬");
+const ar = t => t.replace(/[0-9][0-9,]*/g, m => AR(m));
+let seed = 11; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+function tornClip(){ // حافة ممزقة عشوائية
+  const pts = [], step = 2.2;
+  for (let x = 0; x <= 100; x += step) pts.push(`${x}% ${(rnd() * 2.4).toFixed(2)}%`);
+  for (let y = 0; y <= 100; y += step) pts.push(`${(100 - rnd() * 2).toFixed(2)}% ${y}%`);
+  for (let x = 100; x >= 0; x -= step) pts.push(`${x}% ${(100 - rnd() * 2.4).toFixed(2)}%`);
+  for (let y = 100; y >= 0; y -= step) pts.push(`${(rnd() * 2).toFixed(2)}% ${y}%`);
+  return `polygon(${pts.join(",")})`;
+}
+const torn = (img, tapes = 2) => `<div class="torn"><div class="in" style="clip-path:${tornClip()}"><div class="img" style="background-image:url(${img})"></div></div>
+  <span class="tape" style="top:-18px;right:${30 + rnd() * 40}%;transform:rotate(${-8 + rnd() * 16}deg)"></span>
+  ${tapes > 1 ? `<span class="tape" style="bottom:-16px;left:${10 + rnd() * 30}%;transform:rotate(${-8 + rnd() * 16}deg)"></span>` : ""}</div>`;
+const pola = (img, cap) => `<div class="pola"><div style="background-image:url(${img})"></div><span>${ar(cap)}</span></div>`;
+const circle = (x, y, w, h) => `<svg class="circle" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px" viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M8 32 C 6 10, 60 2, 88 14 C 102 22, 96 50, 56 56 C 22 60, 2 48, 12 24 C 16 16, 30 8, 44 7" stroke="#E76F51" stroke-width="2.4" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:7px"/></svg>`;
+const L = {
+  hero: s => `${torn(s.img)}${pola(s.img2, s.pola)}<div class="kick hand">${ar(s.kick)}</div>
+     <div class="title"><span class="strip">${s.title}</span></div>`,
+  stat: s => `<div class="num"><span class="hl">${AR(s.num)}</span></div>${circle(470, 200, 560, 380)}
+     <div class="lbl">${s.label}</div>${torn(s.img, 1)}
+     <div class="scrap"><p class="body">${s.body}</p><p class="body" style="font-size:30px;margin-top:18px;opacity:.7">${ar(DATA.source)}</p></div>`,
+  timeline: s => `<div class="head"><span class="strip" style="font-size:78px">${s.title}</span></div>
+     <div class="tl-card" style="top:470px;right:70px;transform:rotate(3deg)"><div class="y"><span class="hl">${AR(s.a.y)}</span></div><p>${s.a.p}</p></div>
+     <div class="tl-card" style="top:470px;left:70px;transform:rotate(-3deg)"><div class="y"><span class="hl">${AR(s.b.y)}</span></div><p>${ar(s.b.p)}</p></div>
+     <svg class="arrowsvg" viewBox="0 0 480 340"><path d="M420 20 C 300 120, 180 120, 70 40" stroke="#E76F51" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M110 26 L 66 38 L 86 78" stroke="#E76F51" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+     <div class="note hand">${s.note}</div>${torn(s.img)}`,
+  polaroid: s => `${pola(s.img, s.pola)}<div class="scrap"><h3>${s.title}</h3><p class="body">${s.body}</p></div>`,
+  outro: s => `<div class="head"><span class="strip">${s.title}</span></div>${torn(s.img)}
+     <div class="card"><div class="q">${s.q}</div><div class="a">${s.a}</div></div><div class="credit">${DATA.credit}</div>`
+};
+const n = DATA.slides.length;
+document.getElementById("deck").innerHTML = DATA.slides.map((s, i) => `<section class="slide ${s.layout}">${L[s.layout](s, i)}
+  <div class="cap name">${DATA.author}</div><div class="cap series"><i>${DATA.series.letter}</i>${DATA.series.name}</div>
+  <div class="count">${AR(i + 1)} / ${AR(n)}</div></section>`).join("");
+</script>
+</body>
+</html>

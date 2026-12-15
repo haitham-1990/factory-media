@@ -1,0 +1,43 @@
+<template>
+<style>
+
+@font-face{font-family:'Cairo';src:url('assets/fonts/Cairo.ttf');font-weight:200 1000}
+@font-face{font-family:'Tajawal';src:url('assets/fonts/Tajawal-Bold.ttf');font-weight:700}
+@font-face{font-family:'Aref Ruqaa';src:url('assets/fonts/ArefRuqaa-Bold.ttf');font-weight:700}
+
+#root{position:absolute;inset:0;overflow:hidden;direction:rtl}
+
+#doo-img{position:absolute;inset:-60px;background:url('assets/img/nizwa.jpg') center/cover}
+#doo-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,0) 25%,rgba(0,0,0,.15) 42%,rgba(8,14,22,.82) 58%,rgba(8,14,22,.9) 100%)}
+#doo-svg{position:absolute;inset:0}
+#doo-note{position:absolute;top:320px;left:150px;width:420px;font:700 64px/1.3 'Aref Ruqaa';color:#FFE7A3;text-shadow:0 3px 12px rgba(0,0,0,.6);transform:rotate(-6deg)}
+#doo-title{position:absolute;right:300px;left:150px;top:960px;font:900 84px/1.25 'Cairo';color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.5)}
+
+</style>
+<div id="root" data-composition-id="doodle" data-width="1080" data-height="1920" data-composition-variables='[{"id": "note", "type": "string", "label": "الملاحظة", "default": "برج دائري ضخم"}, {"id": "title", "type": "string", "label": "العنوان", "default": "لماذا بُني البرج دائريًا؟"}]'>
+
+<div id="doo-img" class="clip" data-start="0" data-duration="6"></div>
+<div id="doo-shade" class="clip" data-start="0" data-duration="6"></div>
+<svg id="doo-svg" class="clip" data-start="0" data-duration="6" viewBox="0 0 1080 1920">
+  <path id="doo-circle" d="M560 520 C 700 470, 900 520, 900 660 C 900 800, 700 840, 580 800 C 470 760, 450 600, 590 540" stroke="#E76F51" stroke-width="12" fill="none" stroke-linecap="round"/>
+  <path id="doo-arrow" d="M300 560 C 380 600, 440 620, 520 640" stroke="#FFE7A3" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <path id="doo-head" d="M480 600 L 524 642 L 470 668" stroke="#FFE7A3" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="doo-under" d="M160 1190 C 350 1210, 600 1170, 830 1195" stroke="#E76F51" stroke-width="12" fill="none" stroke-linecap="round"/>
+</svg>
+<div id="doo-note" class="clip" data-start="0" data-duration="6" data-var-text="note">برج دائري ضخم</div>
+<div id="doo-title" class="clip" data-start="0" data-duration="6" data-var-text="title">لماذا بُني البرج دائريًا؟</div>
+
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+function draw(sel, at, d){ const p=document.querySelector(sel); const L=p.getTotalLength(); tl.fromTo(p,{strokeDasharray:L,strokeDashoffset:L},{strokeDashoffset:0,duration:d,ease:'power2.inOut'},at); }
+tl.fromTo('#doo-img', {scale:1.0}, {scale:1.1, duration:6, ease:'none'}, 0);
+draw('#doo-circle', 0.6, 0.8); draw('#doo-arrow', 1.3, 0.4); draw('#doo-head', 1.65, 0.2);
+tl.fromTo('#doo-note', {opacity:0}, {opacity:1, duration:0.3, ease:'power2.out'}, 1.2);
+tl.fromTo('#doo-title', {opacity:0, filter:'blur(8px)'}, {opacity:1, filter:'blur(0px)', duration:0.2, ease:'power4.out'}, 2.1);
+draw('#doo-under', 2.5, 0.6);
+
+window.__timelines["doodle"] = tl;
+</script>
+</template>

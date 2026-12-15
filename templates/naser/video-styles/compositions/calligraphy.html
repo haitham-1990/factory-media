@@ -1,0 +1,38 @@
+<template>
+<style>
+
+@font-face{font-family:'Cairo';src:url('assets/fonts/Cairo.ttf');font-weight:200 1000}
+@font-face{font-family:'Tajawal';src:url('assets/fonts/Tajawal-Bold.ttf');font-weight:700}
+@font-face{font-family:'Aref Ruqaa';src:url('assets/fonts/ArefRuqaa-Bold.ttf');font-weight:700}
+
+#root{position:absolute;inset:0;overflow:hidden;direction:rtl}
+
+#cal-bg{position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 40%,#173A5C,#102A43 55%,#081A2C)}
+#cal-pattern{position:absolute;inset:0;opacity:.09}
+#cal-word{position:absolute;left:150px;right:240px;top:470px;text-align:center;font:700 250px/1.3 'Aref Ruqaa';color:#D9A441;text-shadow:0 0 60px rgba(217,164,65,.35)}
+#cal-flour{position:absolute;left:170px;top:860px;width:650px;height:100px}
+#cal-sub{position:absolute;left:150px;right:240px;top:1000px;text-align:center;font:800 76px/1.3 'Cairo';color:#F8F5F0}
+
+</style>
+<div id="root" data-composition-id="calligraphy" data-width="1080" data-height="1920" data-composition-variables='[{"id": "word", "type": "string", "label": "كلمة الخطاف", "default": "الذاكرة"}, {"id": "sub", "type": "string", "label": "السطر الثاني", "default": "تخدعك حين تعيد القراءة"}]'>
+
+<div id="cal-bg" class="clip" data-start="0" data-duration="6"></div>
+<svg id="cal-pattern" viewBox="0 0 1080 1920"><defs><pattern id="cal-p" width="180" height="180" patternUnits="userSpaceOnUse"><path d="M90 20 L108 72 L160 90 L108 108 L90 160 L72 108 L20 90 L72 72 Z" fill="none" stroke="#D9A441" stroke-width="3"/></pattern></defs><rect width="1080" height="1920" fill="url(#cal-p)"/></svg>
+<div id="cal-word" class="clip" data-start="0" data-duration="6" data-var-text="word">الذاكرة</div>
+<svg id="cal-flour" class="clip" data-start="0" data-duration="6" viewBox="0 0 800 120"><path id="cal-path" d="M760 60 C 640 10, 520 110, 400 60 S 160 10, 40 60" stroke="#D9A441" stroke-width="7" fill="none" stroke-linecap="round"/><circle id="cal-dot" cx="400" cy="60" r="12" fill="#D9A441"/></svg>
+<div id="cal-sub" class="clip" data-start="0" data-duration="6" data-var-text="sub">تخدعك حين تعيد القراءة</div>
+
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+const P = document.querySelector('#cal-path'); const L = P.getTotalLength();
+tl.fromTo('#cal-word', {clipPath:'inset(0 0 0 100%)'}, {clipPath:'inset(0 0 0 0%)', duration:1.4, ease:'power2.inOut'}, 0.2);
+tl.fromTo(P, {strokeDasharray:L, strokeDashoffset:L}, {strokeDashoffset:0, duration:0.9, ease:'power3.out'}, 1.4);
+tl.fromTo('#cal-dot', {scale:0, transformOrigin:'50% 50%'}, {scale:1, duration:0.4, ease:'back.out(2)'}, 2.1);
+tl.fromTo('#cal-sub', {opacity:0, filter:'blur(8px)'}, {opacity:1, filter:'blur(0px)', duration:0.25, ease:'power4.out'}, 2.3);
+tl.to(['#cal-word','#cal-flour','#cal-sub'], {opacity:0, filter:'blur(8px)', duration:0.2, ease:'power3.in'}, 5.6);
+
+window.__timelines["calligraphy"] = tl;
+</script>
+</template>

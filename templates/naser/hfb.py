@@ -209,3 +209,23 @@ def group(words, maxw=4):
         else:
             merged.append(g)
     return merged
+
+def group2(words, maxw=5, maxc=30):
+    """تقسيم الترجمة على الجمل لا على العدد: لا تُقطع العبارة ولا تبقى كلمة وحيدة (إصلاح 2026-12-15)."""
+    segs=[]; cur=[]
+    for k,w in enumerate(words):
+        cur.append(w)
+        if re.search(r'[…،.؟?:!]»?$|»[….]?$', w[0]): segs.append(cur); cur=[]
+    if cur: segs.append(cur)
+    out=[]
+    for s in segs:
+        n=len(s); c=len(' '.join(x[0] for x in s))
+        parts=max(1, -(-n//maxw), -(-c//maxc))
+        i=0
+        for q in range(parts):
+            j=round((q+1)*n/parts); out.append(s[i:j]); i=j
+    m=[]
+    for g in out:  # ضم المقطع القصير جدًا إلى ما قبله إن اتسع
+        if m and len(g)==1 and len(m[-1])<=3 and not re.search(r'[.؟?:!]»?$',m[-1][-1][0]) and g[0][1]-m[-1][-1][2]<0.45 and len(' '.join(x[0] for x in m[-1]+g))<=maxc: m[-1]=m[-1]+g
+        else: m.append(g)
+    return m

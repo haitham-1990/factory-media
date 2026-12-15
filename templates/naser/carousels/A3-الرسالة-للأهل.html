@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>قالب ناصر — الرسالة للأهل (ما وراء السبورة)</title>
+<style>
+@font-face{font-family:Cairo;src:url(Cairo.ttf);font-weight:200 1000}
+@font-face{font-family:Tajawal;src:url(Tajawal-Medium.ttf);font-weight:500}
+@font-face{font-family:Tajawal;src:url(Tajawal-Bold.ttf);font-weight:700}
+@font-face{font-family:Ruqaa;src:url(ArefRuqaa-Bold.ttf);font-weight:700}
+:root{--navy:#102A43;--teal:#2CB1BC;--paper:#F8F5F0;--gold:#D9A441;--coral:#E76F51;--copper:#C9805F;--ink:#1B1A17}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#222;font-family:Tajawal,sans-serif}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;margin:0 auto 40px}
+.cap{position:absolute;top:40px;height:58px;display:flex;align-items:center;gap:14px;padding:0 26px;border-radius:29px;background:var(--navy);box-shadow:0 6px 18px rgba(0,0,0,.3);font:700 30px/1 Tajawal;color:var(--paper);z-index:20}
+.cap.name{left:40px}.cap.series{right:40px;font-size:28px}
+.cap.series i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 24px/1 Cairo;font-style:normal;color:var(--navy)}
+.count{position:absolute;bottom:56px;left:72px;font:700 34px/1 Tajawal;z-index:20}
+.hand{font-family:Ruqaa;font-weight:700}
+.credit{position:absolute;right:72px;font:500 26px/1.3 Tajawal;z-index:20}
+
+.slide{background:#F8F5F0}
+.blob{position:absolute;border-radius:50%;background:#2CB1BC;opacity:.14}
+.star{position:absolute;opacity:.18}
+.box{position:absolute;right:80px;left:80px}
+.h-l{font:900 92px/1.2 Cairo;color:var(--navy)}
+.body{font:500 44px/1.55 Tajawal;color:#3A4F66}
+.lead{font:700 40px/1 Tajawal;color:#2CB1BC;margin-bottom:24px}
+.hero .ph{position:absolute;top:170px;right:80px;left:80px;height:640px;border-radius:40px;background-size:cover;background-position:center;box-shadow:0 24px 40px rgba(16,42,67,.2)}
+.hero .box{bottom:140px}
+.tip .box.top{top:190px}
+.bubble{position:absolute;right:80px;left:180px;top:520px;background:#102A43;color:#F8F5F0;border-radius:40px 40px 40px 6px;padding:60px 64px;font:800 70px/1.3 Cairo;box-shadow:0 24px 40px rgba(16,42,67,.25)}
+.bubble2{position:absolute;right:240px;left:80px;top:880px;background:#fff;color:#102A43;border-radius:40px 40px 6px 40px;padding:44px 54px;font:700 46px/1.4 Tajawal;box-shadow:0 18px 30px rgba(16,42,67,.12)}
+.rings .box.top{top:190px}
+.ringrow{position:absolute;top:470px;right:80px;left:80px;display:flex;justify-content:space-around}
+.ring{text-align:center}.ring svg{width:380px;height:380px}.ring p{font:700 46px/1.3 Tajawal;color:var(--navy);margin-top:18px}
+.rings .src{position:absolute;bottom:90px;right:80px;font:500 30px/1.3 Tajawal;color:#7D8A96}
+.qs .box.top{top:190px}
+.qcards{position:absolute;top:440px;right:80px;left:80px}
+.qc{display:flex;gap:30px;align-items:center;background:#fff;border-radius:30px;padding:36px 40px;margin-bottom:34px;box-shadow:0 14px 26px rgba(16,42,67,.1)}
+.qc b{flex:0 0 96px;height:96px;border-radius:50%;background:#2CB1BC;color:#fff;display:grid;place-items:center;font:900 54px/1 Cairo}
+.qc span{font:700 48px/1.35 Tajawal;color:var(--navy)}
+.outro .box.top{top:200px}
+.outro .card{position:absolute;right:80px;left:80px;bottom:210px;background:#2CB1BC;color:#fff;border-radius:36px;padding:56px}
+.outro .q{font:800 60px/1.3 Cairo;margin-bottom:20px}.outro .a{font:700 42px/1.45 Tajawal}
+
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></svg>
+<div id="deck"></div>
+<script>
+/* ===================== البيانات (يغيّرها ناصر فقط) — المحتوى هنا نموذج للعرض ===================== */
+const DATA = {
+  series:{name:"ما وراء السبورة", letter:"م", color:"#2CB1BC"}, author:"أ. هيثم الجهوري", countDefault:"rgba(16,42,67,.5)",
+  credit:"الصورة: Anis Rahman على Unsplash",
+  slides:[
+    {layout:"hero", img:"img/lamp.jpg", lead:"إلى وليّ الأمر", title:"لا تطلب من ابنك إعادة قراءة الدرس"},
+    {layout:"tip", title:"اسأله بدلًا من ذلك:", q:"ماذا تتذكر من درس اليوم؟", a:"سؤال واحد يدرّب ذاكرته أكثر من قراءة الصفحة مرات."},
+    {layout:"rings", title:"ماذا بقي بعد أسبوع؟", a:{v:80, l:"بالاسترجاع"}, b:{v:36, l:"بإعادة القراءة"}, src:"المصدر: كاربيك وروديغر، 2008"},
+    {layout:"qs", title:"ثلاثة أسئلة للمساء", items:["ما أهم فكرة تعلّمتها اليوم؟","اشرحها لي كأنني لا أعرفها","ما السؤال الذي قد يأتي في الاختبار؟"]},
+    {layout:"outro", title:"أرسل المنشور لمن يذاكر مع أبنائه", q:"هل تسأل أبناءك بعد المذاكرة؟", a:"اكتب «نعم» أو «سأبدأ» في التعليقات، وتابع «ما وراء السبورة»."}
+  ]};
+/* ================================================================================================ */
+const AR = s => String(s).replace(/[0-9]/g, d => "٠١٢٣٤٥٦٧٨٩"[d]).replace(/\./g, "٫");
+const ar = t => String(t).replace(/[0-9][0-9.]*/g, m => AR(m));
+
+const star = (x, y, s) => `<svg class="star" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px" viewBox="0 0 100 100"><path d="M50 4 L61 39 L96 50 L61 61 L50 96 L39 61 L4 50 L39 39 Z M50 20 L80 50 L50 80 L20 50 Z" fill="none" stroke="#2CB1BC" stroke-width="3"/></svg>`;
+const deco = `<div class="blob" style="width:520px;height:520px;left:-200px;bottom:-200px"></div>${star(860, 1150, 160)}`;
+const ring = (v, color) => { const c = 2 * Math.PI * 150; return `<svg viewBox="0 0 380 380"><circle cx="190" cy="190" r="150" fill="none" stroke="#E3EEF0" stroke-width="34"/><circle cx="190" cy="190" r="150" fill="none" stroke="${color}" stroke-width="34" stroke-linecap="round" stroke-dasharray="${c * v / 100} ${c}" transform="rotate(-90 190 190)"/><text x="190" y="222" text-anchor="middle" font-family="Cairo" font-weight="900" font-size="96" fill="#102A43">${AR(v)}٪</text></svg>`; };
+const L = {
+  hero: s => `${deco}<div class="ph" style="background-image:url(${s.img})"></div><div class="box"><div class="lead">${s.lead}</div><h1 class="h-l" style="font-size:100px">${s.title}</h1></div>`,
+  tip: s => `${deco}<div class="box top"><h2 class="h-l">${s.title}</h2></div><div class="bubble">${s.q}</div><div class="bubble2">${s.a}</div>`,
+  rings: s => `${deco}<div class="box top"><h2 class="h-l">${s.title}</h2></div>
+    <div class="ringrow"><div class="ring">${ring(s.a.v, "#2CB1BC")}<p>${s.a.l}</p></div><div class="ring">${ring(s.b.v, "#E76F51")}<p>${s.b.l}</p></div></div><div class="src">${ar(s.src)}</div>`,
+  qs: s => `${deco}<div class="box top"><h2 class="h-l">${s.title}</h2></div><div class="qcards">${s.items.map((t, k) => `<div class="qc"><b>${AR(k + 1)}</b><span>${t}</span></div>`).join("")}</div>`,
+  outro: s => `${deco}<div class="box top"><h2 class="h-l">${s.title}</h2></div><div class="card"><div class="q">${s.q}</div><div class="a">${s.a}</div></div>
+    <div class="credit" style="bottom:110px;color:rgba(16,42,67,.5)">${DATA.credit}</div>`
+};
+const n = DATA.slides.length;
+document.getElementById("deck").innerHTML = DATA.slides.map((s, i) => `<section class="slide ${s.layout}">${L[s.layout](s, i)}
+  <div class="cap name">${DATA.author}</div><div class="cap series"><i style="background:${DATA.series.color}">${DATA.series.letter}</i>${DATA.series.name}</div>
+  <div class="count" style="color:${(DATA.countColor||{})[s.layout]||DATA.countDefault}">${AR(i + 1)} / ${AR(n)}</div></section>`).join("");
+</script></body></html>

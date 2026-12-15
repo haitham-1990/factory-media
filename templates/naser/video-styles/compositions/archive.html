@@ -1,0 +1,49 @@
+<template>
+<style>
+
+@font-face{font-family:'Cairo';src:url('assets/fonts/Cairo.ttf');font-weight:200 1000}
+@font-face{font-family:'Tajawal';src:url('assets/fonts/Tajawal-Bold.ttf');font-weight:700}
+@font-face{font-family:'Aref Ruqaa';src:url('assets/fonts/ArefRuqaa-Bold.ttf');font-weight:700}
+
+#root{position:absolute;inset:0;overflow:hidden;direction:rtl}
+
+#arc-bg{position:absolute;inset:0;background:#1A120B}
+#arc-film{position:absolute;top:300px;left:70px;right:70px;height:760px;background:#0B0806;border-radius:10px}
+.arc-holes{position:absolute;top:0;bottom:0;width:60px;background-image:repeating-linear-gradient(#0B0806 0 26px,#E7D9BC 26px 62px,#0B0806 62px 90px);background-size:34px 90px;background-repeat:repeat-y;background-position:center}
+#arc-holes-l{left:0}#arc-holes-r{right:0}
+#arc-frame{position:absolute;top:40px;left:90px;right:90px;height:680px;overflow:hidden}
+#arc-img{position:absolute;inset:-40px;background:url('assets/img/nakhal_sepia.jpg') center/cover}
+#arc-grain{position:absolute;inset:-200px;background:url('assets/img/grain.png');opacity:.22;mix-blend-mode:overlay}
+.arc-scratch{position:absolute;top:0;bottom:0;width:2px;background:rgba(240,225,195,.55)}
+#arc-stamp{position:absolute;top:1100px;right:310px;border:6px solid #C9805F;color:#C9805F;font:900 78px/1 'Cairo';padding:20px 34px;border-radius:10px}
+#arc-cap{position:absolute;top:1115px;left:150px;right:600px;font:800 54px/1.3 'Cairo';color:#E7D9BC;text-align:right}
+
+</style>
+<div id="root" data-composition-id="archive" data-width="1080" data-height="1920" data-composition-variables='[{"id": "year", "type": "string", "label": "التاريخ", "default": "١٩٧٠"}, {"id": "caption", "type": "string", "label": "التعليق", "default": "من أرشيف الحكاية"}]'>
+
+<div id="arc-bg" class="clip" data-start="0" data-duration="6"></div>
+<div id="arc-film" class="clip" data-start="0" data-duration="6">
+  <div id="arc-holes-l" class="arc-holes"></div><div id="arc-holes-r" class="arc-holes"></div>
+  <div id="arc-frame"><div id="arc-img"></div><div id="arc-grain"></div><div class="arc-scratch" id="arc-s1" style="left:30%"></div><div class="arc-scratch" id="arc-s2" style="left:72%"></div></div>
+</div>
+<div id="arc-stamp" class="clip" data-start="0" data-duration="6" data-var-text="year">١٩٧٠</div>
+<div id="arc-cap" class="clip" data-start="0" data-duration="6" data-var-text="caption">من أرشيف الحكاية</div>
+
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo('#arc-film', {opacity:0}, {opacity:1, duration:0.3, ease:'none'}, 0);
+tl.fromTo('.arc-holes', {backgroundPositionY:'0px'}, {backgroundPositionY:'540px', duration:6, ease:'none'}, 0);
+tl.fromTo('#arc-img', {scale:1.0}, {scale:1.08, duration:6, ease:'none'}, 0);
+// وميض وحبيبات بحركة متقطعة حتمية
+tl.fromTo('#arc-grain', {x:0, y:0}, {x:-180, y:120, duration:6, ease:'steps(72)'}, 0);
+[0.4,1.1,1.9,2.6,3.3,4.2,5.0].forEach((t,i)=>{ tl.to('#arc-img', {opacity: i%2 ? 0.86 : 1, duration:0.05, ease:'none'}, t); });
+tl.fromTo('#arc-s1', {x:0}, {x:60, duration:6, ease:'steps(30)'}, 0);
+tl.fromTo('#arc-s2', {x:0, opacity:0.2}, {x:-80, opacity:0.7, duration:6, ease:'steps(24)'}, 0);
+tl.fromTo('#arc-stamp', {scale:2.4, rotation:-14, opacity:0}, {scale:1, rotation:-7, opacity:0.9, duration:0.25, ease:'power4.in'}, 1.6);
+tl.fromTo('#arc-cap', {opacity:0, filter:'blur(6px)'}, {opacity:1, filter:'blur(0px)', duration:0.2, ease:'power4.out'}, 2.0);
+
+window.__timelines["archive"] = tl;
+</script>
+</template>

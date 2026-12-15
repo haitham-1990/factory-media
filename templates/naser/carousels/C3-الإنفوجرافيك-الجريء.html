@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>قالب ناصر — الإنفوجرافيك الجريء (خذوها مني!)</title>
+<style>
+@font-face{font-family:Cairo;src:url(Cairo.ttf);font-weight:200 1000}
+@font-face{font-family:Tajawal;src:url(Tajawal-Medium.ttf);font-weight:500}
+@font-face{font-family:Tajawal;src:url(Tajawal-Bold.ttf);font-weight:700}
+@font-face{font-family:Ruqaa;src:url(ArefRuqaa-Bold.ttf);font-weight:700}
+:root{--navy:#102A43;--teal:#2CB1BC;--paper:#F8F5F0;--gold:#D9A441;--coral:#E76F51;--copper:#C9805F;--ink:#1B1A17}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#222;font-family:Tajawal,sans-serif}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;margin:0 auto 40px}
+.cap{position:absolute;top:40px;height:58px;display:flex;align-items:center;gap:14px;padding:0 26px;border-radius:29px;background:var(--navy);box-shadow:0 6px 18px rgba(0,0,0,.3);font:700 30px/1 Tajawal;color:var(--paper);z-index:20}
+.cap.name{left:40px}.cap.series{right:40px;font-size:28px}
+.cap.series i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 24px/1 Cairo;font-style:normal;color:var(--navy)}
+.count{position:absolute;bottom:56px;left:72px;font:700 34px/1 Tajawal;z-index:20}
+.hand{font-family:Ruqaa;font-weight:700}
+.credit{position:absolute;right:72px;font:500 26px/1.3 Tajawal;z-index:20}
+
+.gold-bg{background:#D9A441}.navy-bg{background:#102A43}.paper-bg{background:#F8F5F0}
+.pattern{position:absolute;inset:0;opacity:.10;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><path d='M60 10 L72 48 L110 60 L72 72 L60 110 L48 72 L10 60 L48 48 Z' fill='none' stroke='%23102A43' stroke-width='3'/></svg>")}
+.box{position:absolute;right:80px;left:80px}
+.hero .t{font:1000 150px/1.02 Cairo;color:#102A43;letter-spacing:-2px}
+.hero .box{top:200px}
+.hero .circ{position:absolute;left:-80px;bottom:-80px;width:760px;height:760px;border-radius:50%;background-size:cover;background-position:center;border:24px solid #102A43}
+.hero .tag{position:absolute;right:80px;bottom:150px;background:#102A43;color:#F8F5F0;font:700 44px/1 Tajawal;padding:22px 30px;border-radius:14px}
+.num .big{position:absolute;top:230px;right:60px;left:60px;text-align:center;font:1000 400px/1 Cairo;color:#D9A441}
+.num .box{bottom:200px;text-align:center}
+.num .h{font:800 84px/1.2 Cairo;color:#F8F5F0}.num .s{font:500 44px/1.5 Tajawal;color:rgba(248,245,240,.8);margin-top:20px}
+.icons .box.top{top:180px}.icons .h{font:900 96px/1.15 Cairo;color:#102A43}
+.tiles{position:absolute;top:470px;right:80px;left:80px;display:grid;gap:34px}
+.tile{display:flex;align-items:center;gap:40px;background:#fff;border-radius:28px;padding:30px 40px;box-shadow:0 12px 26px rgba(16,42,67,.12)}
+.tile svg{flex:0 0 150px;height:150px}.tile p{font:700 50px/1.3 Tajawal;color:#102A43}
+.split .half{position:absolute;right:0;left:0;height:675px;display:flex;flex-direction:column;justify-content:center;padding:0 90px}
+.split .a{top:0;background:#D9A441;color:#102A43}.split .b{bottom:0;background:#102A43;color:#F8F5F0}
+.split .v{font:1000 190px/1 Cairo}.split .l{font:800 60px/1.2 Cairo;margin-top:16px}
+.split .b .v{color:#2CB1BC}
+.outro .h{font:1000 110px/1.1 Cairo;color:#102A43}.outro .box.top{top:200px}
+.outro .card{position:absolute;right:80px;left:80px;bottom:210px;background:#102A43;color:#F8F5F0;border-radius:28px;padding:56px}
+.outro .q{font:800 60px/1.3 Cairo;margin-bottom:20px}.outro .a2{font:700 42px/1.45 Tajawal;color:rgba(248,245,240,.85)}
+
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></svg>
+<div id="deck"></div>
+<script>
+/* ===================== البيانات (يغيّرها ناصر فقط) — المحتوى هنا نموذج للعرض ===================== */
+const DATA = {
+  series:{name:"خذوها مني!", letter:"خ", color:"#D9A441"}, author:"أ. هيثم الجهوري", countDefault:"rgba(16,42,67,.6)",
+  countColor:{num:"rgba(248,245,240,.6)", split:"rgba(248,245,240,.6)"},
+  credit:"الصورة: Massimiliano Morosinotto على Unsplash",
+  slides:[
+    {layout:"hero", img:"img/hero.jpg", title:"أقوى زخّة شهب في السنة", tag:"ليلة الأحد 13 ديسمبر"},
+    {layout:"num", big:"140×", h:"أسرع من طائرة الركاب", s:"هذه سرعة دخول الشهاب إلى الغلاف الجوي."},
+    {layout:"icons", title:"ثلاث خطوات للمشاهدة", items:[{i:"city", t:"ابتعد عن أضواء المدينة"},{i:"eye", t:"امنح عينيك 20 دقيقة"},{i:"scope", t:"لا تحتاج إلى تلسكوب"}]},
+    {layout:"split", a:{v:"35", l:"كم/ث سرعة الشهاب"}, b:{v:"0.25", l:"كم/ث سرعة الطائرة"}},
+    {layout:"outro", title:"احفظه لليلة الأحد", q:"هل ستخرج لمشاهدتها؟", a:"اكتب «نعم» أو «لا» في التعليقات، وتابع «خذوها مني!»."}
+  ]};
+/* ================================================================================================ */
+const AR = s => String(s).replace(/[0-9]/g, d => "٠١٢٣٤٥٦٧٨٩"[d]).replace(/\./g, "٫");
+const ar = t => String(t).replace(/[0-9][0-9.]*/g, m => AR(m));
+
+const ICON = {
+  city:`<svg viewBox="0 0 150 150"><rect width="150" height="150" rx="30" fill="#D9A441"/><path d="M28 118 V70 h24 v48 M58 118 V48 h30 v70 M94 118 V82 h28 v36" fill="#102A43"/><path d="M20 20 L130 130" stroke="#E76F51" stroke-width="10" stroke-linecap="round"/></svg>`,
+  eye:`<svg viewBox="0 0 150 150"><rect width="150" height="150" rx="30" fill="#2CB1BC"/><path d="M20 75 C 45 35, 105 35, 130 75 C 105 115, 45 115, 20 75 Z" fill="#F8F5F0"/><circle cx="75" cy="75" r="22" fill="#102A43"/><circle cx="82" cy="68" r="7" fill="#F8F5F0"/></svg>`,
+  scope:`<svg viewBox="0 0 150 150"><rect width="150" height="150" rx="30" fill="#102A43"/><path d="M30 92 L104 50 L114 68 L40 110 Z" fill="#D9A441"/><path d="M70 100 L56 130 M78 96 L96 130" stroke="#D9A441" stroke-width="7" stroke-linecap="round"/><path d="M20 20 L130 130" stroke="#E76F51" stroke-width="10" stroke-linecap="round"/></svg>`};
+const L = {
+  hero: s => `<div class="gold-bg" style="position:absolute;inset:0"></div><div class="pattern"></div><div class="circ" style="background-image:url(${s.img})"></div>
+    <div class="box"><h1 class="t">${s.title}</h1></div><div class="tag">${ar(s.tag)}</div>`,
+  num: s => `<div class="navy-bg" style="position:absolute;inset:0"></div><div class="big">${ar(s.big)}</div>
+    <div class="box"><div class="h">${s.h}</div><div class="s">${s.s}</div></div>`,
+  icons: s => `<div class="paper-bg" style="position:absolute;inset:0"></div><div class="box top"><h2 class="h">${s.title}</h2></div>
+    <div class="tiles">${s.items.map(x => `<div class="tile">${ICON[x.i]}<p>${ar(x.t)}</p></div>`).join("")}</div>`,
+  split: s => `<div class="half a"><div class="v">${AR(s.a.v)}</div><div class="l">${s.a.l}</div></div>
+    <div class="half b"><div class="v">${AR(s.b.v)}</div><div class="l">${s.b.l}</div></div>`,
+  outro: s => `<div class="gold-bg" style="position:absolute;inset:0"></div><div class="pattern"></div><div class="box top"><h2 class="h">${s.title}</h2></div>
+    <div class="card"><div class="q">${s.q}</div><div class="a2">${s.a}</div></div>
+    <div class="credit" style="bottom:110px;color:rgba(16,42,67,.7)">${DATA.credit}</div>`
+};
+const n = DATA.slides.length;
+document.getElementById("deck").innerHTML = DATA.slides.map((s, i) => `<section class="slide ${s.layout}">${L[s.layout](s, i)}
+  <div class="cap name">${DATA.author}</div><div class="cap series"><i style="background:${DATA.series.color}">${DATA.series.letter}</i>${DATA.series.name}</div>
+  <div class="count" style="color:${(DATA.countColor||{})[s.layout]||DATA.countDefault}">${AR(i + 1)} / ${AR(n)}</div></section>`).join("");
+</script></body></html>

@@ -1,0 +1,43 @@
+<template>
+<style>
+
+@font-face{font-family:'Cairo';src:url('assets/fonts/Cairo.ttf');font-weight:200 1000}
+@font-face{font-family:'Tajawal';src:url('assets/fonts/Tajawal-Bold.ttf');font-weight:700}
+@font-face{font-family:'Aref Ruqaa';src:url('assets/fonts/ArefRuqaa-Bold.ttf');font-weight:700}
+
+#root{position:absolute;inset:0;overflow:hidden;direction:rtl}
+
+#cut-paper{position:absolute;inset:0;background:url('assets/img/paper.jpg') center/cover}
+#cut-sun{position:absolute;top:330px;left:150px;width:260px;height:260px;border-radius:50%;background:#E9A23B;box-shadow:0 10px 0 rgba(0,0,0,.12)}
+#cut-dune1{position:absolute;left:0;right:0;bottom:420px;height:420px;background:#D08A4E;clip-path:polygon(0 60%,15% 40%,32% 52%,50% 30%,68% 48%,84% 34%,100% 50%,100% 100%,0 100%);filter:drop-shadow(0 -8px 0 rgba(0,0,0,.08))}
+#cut-dune2{position:absolute;left:0;right:0;bottom:0;height:560px;background:#B5653A;clip-path:polygon(0 40%,20% 22%,38% 36%,58% 16%,76% 34%,100% 20%,100% 100%,0 100%)}
+#cut-photo{position:absolute;top:470px;right:240px;width:600px;height:420px;background:#fff;padding:16px;box-shadow:0 18px 26px rgba(0,0,0,.3)}
+#cut-photo div{width:100%;height:100%;background:url('assets/img/wahiba.jpg') center/cover}
+#cut-title{position:absolute;right:300px;left:150px;top:1000px;font:900 78px/1.35 'Cairo';color:#2B1A10;background:#F8F5F0;padding:18px 30px;box-shadow:0 10px 0 rgba(0,0,0,.12)}
+
+</style>
+<div id="root" data-composition-id="cutout" data-width="1080" data-height="1920" data-composition-variables='[{"id": "title", "type": "string", "label": "العنوان", "default": "رمال الشرقية تتحرك كل عام"}]'>
+
+<div id="cut-paper" class="clip" data-start="0" data-duration="6"></div>
+<div id="cut-sun" class="clip" data-start="0" data-duration="6"></div>
+<div id="cut-dune1" class="clip" data-start="0" data-duration="6"></div>
+<div id="cut-photo" class="clip" data-start="0" data-duration="6"><div></div></div>
+<div id="cut-dune2" class="clip" data-start="0" data-duration="6"></div>
+<div id="cut-title" class="clip" data-start="0" data-duration="6" data-var-text="title">رمال الشرقية تتحرك كل عام</div>
+
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+const st = 'steps(6)';
+tl.fromTo('#cut-sun', {y:500, rotation:-20}, {y:0, rotation:0, duration:1.0, ease:st}, 0.1);
+tl.fromTo('#cut-dune2', {y:300}, {y:0, duration:0.6, ease:'steps(4)'}, 0);
+tl.fromTo('#cut-dune1', {y:260}, {y:0, duration:0.7, ease:'steps(4)'}, 0.2);
+tl.fromTo('#cut-photo', {x:-900, rotation:-14}, {x:0, rotation:-4, duration:1.0, ease:st}, 0.9);
+tl.fromTo('#cut-title', {y:120, opacity:0}, {y:0, opacity:1, duration:0.5, ease:'steps(4)'}, 1.9);
+tl.to('#cut-sun', {x:120, rotation:25, duration:3.2, ease:'steps(16)'}, 2.4);
+tl.to('#cut-photo', {rotation:-1, duration:3, ease:'steps(10)'}, 2.6);
+
+window.__timelines["cutout"] = tl;
+</script>
+</template>
