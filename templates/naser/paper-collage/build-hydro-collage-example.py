@@ -2,6 +2,8 @@ import sys, json, shutil, re, os, random
 sys.path.insert(0, '/tmp/claude-0/-home-claude-factory-media/708f0b76-9cc3-5708-84b5-6d928ef327fc/scratchpad/tools')
 import hflib
 from hflib import TL, pills, endcard, page
+sys.path.insert(0, '/tmp/claude-0/-home-claude-factory-media/708f0b76-9cc3-5708-84b5-6d928ef327fc/scratchpad/col/pc')
+from paper_collage import pills_collage, endcard_collage, PC_CSS
 
 SCR = hflib.SCR
 H = SCR + '/col'
@@ -393,6 +395,14 @@ B.append('<div class="abs" id="endglow" style="left:250px;top:1240px;width:600px
 A(f"tl.to('#endglow',{{opacity:1,duration:1.0}},{t('قطرة') - .2:.3f});")
 fx('drop', t('قطرة') - .05, 1.4, .5)
 
+# ---------- motion upgrades (45-خ: طوّر الحركة باستمرار) ----------
+A(f"tl.fromTo('#bgT',{{scale:1.0}},{{scale:1.08,duration:{DUR:.2f},ease:'none'}},0);tl.fromTo('#bgC',{{scale:1.0}},{{scale:1.08,duration:{DUR:.2f},ease:'none'}},0);")
+A(f"tl.fromTo('#bouli',{{rotation:-3.5}},{{rotation:3.5,duration:1.15,ease:'sine.inOut',repeat:{int((S_F - S_E) / 1.15) - 1},yoyo:true,immediateRender:false}},{S_E + .1:.3f});")
+for mid, a, b in (('mtn1i', t('سد'), t('طيب')), ('mtn2i', S_D, S_E), ('mtn3i', S_F, S_I)):
+    A(f"tl.fromTo('#{mid}',{{scale:1.0}},{{scale:1.05,duration:{b - a:.2f},ease:'none',immediateRender:false}},{a:.3f});")
+bob('moon1i', S_C + .2, S_D, amp=6, per=2.2); bob('moon2i', S_G + .4, S_I, amp=6, per=2.2); bob('moon3i', S_J + .3, S_K, amp=5, per=2.0)
+bob('tank1i', S_K + .2, S_L - .4, amp=4, per=2.6); bob('pyli', t('المولدات'), S_J, amp=4, per=2.0)
+
 # ---------- cards (Fusha) ----------
 card('c1', 0, t('لا') - .1, [('s', 'في عُمان...', None), ('t', 'ماءٌ سيصعد الجبل', None)])
 card('c2', t('لا') - .1, t('طيب') - .15, [('s', 'رفعُ الماء هنا ليس للشرب', t('للشرب')), ('s', 'ولا للزراعة', t('للزراعة')), ('s', 'مع الحفاظ على استخدامات السد المائية القائمة', t('للزراعة') + .5)], top=330)
@@ -434,9 +444,9 @@ B.append('<div class="abs full vign" style="z-index:13"></div>')
 B.append('<div class="credit" id="credit" style="top:132px;opacity:0;z-index:16"><span>رسوم توضيحية مولّدة بالذكاء الاصطناعي</span></div>')
 setv('credit', 0, 'opacity:1')
 A(f"tl.to('#credit',{{opacity:0,duration:.3}},{END - .3:.3f});")
-B.append(endcard(END, DUR - END))
+B.append(endcard_collage(END, DUR - END, bg='assets/bg_teal.jpg', grain='assets/grain.jpg'))
 tl.pop('endph', END + 0.05, d=.45); tl.blurin('endnm', END + 0.3); tl.blurin('endhd', END + 0.45)
-B.append(pills('<span class="dotc" style="background:#C9805F"></span>عُمان القادمة').replace('data-duration="{DUR}"', f'data-duration="{END:.3f}"'))
+B.append(pills_collage('عُمان القادمة', '#C9805F', dur=f'{END:.3f}'))
 A("tl.fromTo('#pl',{opacity:0},{opacity:1,duration:.3},2.0);tl.fromTo('#pr',{opacity:0},{opacity:1,duration:.3},2.0);")
 B.append(f'<svg id="madar" class="clip" data-start="0" data-duration="{END:.3f}" data-track-index="7" viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;left:0;top:0;z-index:20;overflow:visible"></svg>')
 MJ = f'''
@@ -453,11 +463,13 @@ tl.to(M,{{t:{END:.2f},duration:{END:.2f},ease:'none'}},0);
 SFXL += [('drone.mp3', float(x), round(min(20.0, END - x), 2), .1) for x in range(0, int(END), 20) if END - x > .5]
 
 CSSX = '''<style>
+''' + PC_CSS + '''
 @font-face{font-family:'ArefRuqaa';font-weight:700;src:url('assets/fonts/aref-700.woff2') format('woff2')}
 .abs{position:absolute}
 .full{left:0;top:0;width:1080px;height:1920px;object-fit:cover}
 .cut{filter:drop-shadow(0 14px 14px rgba(0,0,0,.38));transform-origin:50% 50%}
 .cut img{display:block;width:100%;height:100%;transform-origin:50% 50%}
+#bouli{transform-origin:50% 0}
 .wipe{width:120px;height:120px;border-radius:50%;z-index:12}
 .vign{background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.45) 100%);pointer-events:none}
 .glowdrop{filter:drop-shadow(0 0 22px rgba(89,224,214,.85)) drop-shadow(0 10px 10px rgba(0,0,0,.35))}
